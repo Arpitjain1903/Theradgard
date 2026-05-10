@@ -549,7 +549,7 @@ def build_app():
 
             # ── Tab 2: Case Map ───────────────────────────────────────────────
             with gr.TabItem("🗺️ Case Map"):
-                gr.HTML("<p style='color:#64748B;font-size:13px;margin-bottom:8px'>Click any pin for case details. Red = HIGH, Orange = MEDIUM, Green = LOW severity.<br><i style='font-size:11px'>If the map appears blank, click "Reload Map" below.</i></p>")
+                gr.HTML("""<p style='color:#64748B;font-size:13px;margin-bottom:8px'>Click any pin for case details. Red = HIGH, Orange = MEDIUM, Green = LOW severity.<br><i style='font-size:11px'>If the map appears blank, click &quot;Reload Map&quot; below.</i></p>""")
                 map_html_component = gr.HTML(value=build_map_html())
                 reload_map_btn = gr.Button("🗺️ Reload Map", variant="secondary", size="sm")
                 reload_map_btn.click(fn=build_map_html, outputs=map_html_component)
@@ -678,8 +678,8 @@ def build_app():
 if __name__ == "__main__":
     dashboard = build_app()
     dashboard.launch(
-        server_name="0.0.0.0",
-        server_port=7860,
+        server_name="127.0.0.1",
+        server_port=7861,
         share=False,
         show_error=True,
         css=CUSTOM_CSS,
