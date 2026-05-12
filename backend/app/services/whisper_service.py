@@ -62,16 +62,30 @@ def transcribe_audio(file_path: str) -> dict:
     """
     Transcribe the audio using Whisper.
     Detects language automatically.
+    Returns both native transcript and English translation.
     Raises FileNotFoundError if the audio file is missing.
     """
     if not os.path.exists(file_path):
         raise FileNotFoundError(f"Audio file not found: {file_path}")
 
     model = get_model()
-    result = model.transcribe(file_path)
+    
+    # 1. Native transcription (original language)
+    result_native = model.transcribe(file_path)
+    text_native = result_native["text"].strip()
+    language = result_native.get("language", "unknown")
+
+    # 2. English translation (for the classifier)
+    if language != "en":
+        logger.info(f"[Whisper] Translating {language} audio to English...")
+        result_en = model.transcribe(file_path, task="translate")
+        text_english = result_en["text"].strip()
+    else:
+        text_english = text_native
 
     return {
-        "text": result["text"].strip(),
-        "language": result.get("language", "unknown"),
+        "text": text_native,
+        "text_english": text_english,
+        "language": language,
         "model_used": _MODEL_SIZE,
     }

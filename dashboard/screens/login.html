@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+    <title>ThreadGuard - Secure Login</title>
+    
+    <!-- Google Fonts for Multilingual Support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL,GRAD,opsz@300,1,0,24&display=swap" rel="stylesheet" />
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#0B1020',
+                        card: 'rgba(18, 26, 47, 0.75)',
+                        cardborder: 'rgba(255, 255, 255, 0.08)',
+                        accent: '#E11D48',
+                        accentHover: '#BE123C',
+                        accentBlue: '#2563EB',
+                        textPrimary: '#F8FAFC',
+                        textSecondary: '#94A3B8',
+                        success: '#22C55E'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #0B1020;
+            color: #F8FAFC;
+        }
+
+        /* Typography Hierarchy & Language Fonts */
+        .hindi-text { font-family: 'Noto Sans Devanagari', sans-serif; }
+        .bengali-text { font-family: 'Noto Sans Bengali', sans-serif; }
+        .tamil-text { font-family: 'Noto Sans Tamil', sans-serif; line-height: 1.6; }
+        .lang-hi, .lang-bn, .lang-ta { display: none; }
+
+        /* Fluid Typography scaling (clamp) */
+        .fluid-title { font-size: clamp(20px, 2vw, 24px); }
+        .fluid-subtitle { font-size: clamp(12px, 1.2vw, 14px); }
+        .fluid-label { font-size: clamp(12px, 1.1vw, 13px); }
+        .fluid-body { font-size: clamp(13px, 1.2vw, 15px); }
+        .fluid-btn { font-size: clamp(14px, 1.2vw, 15px); }
+        .fluid-tiny { font-size: clamp(9px, 0.9vw, 11px); }
+
+        /* Glass Card Container */
+        .glass-card {
+            width: 100%;
+            background: rgba(18, 26, 47, 0.65);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+            transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 250ms ease, border-color 250ms ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(225, 29, 72, 0.1) inset;
+            border-color: rgba(225, 29, 72, 0.2);
+        }
+
+        /* Input Autofill override */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover, 
+        input:-webkit-autofill:focus, 
+        input:-webkit-autofill:active{
+            -webkit-box-shadow: 0 0 0 30px #0f1524 inset !important;
+            -webkit-text-fill-color: #F8FAFC !important;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+        
+        /* Custom Checkbox */
+        .custom-checkbox {
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border: 1px solid #475569;
+            border-radius: 4px;
+            background-color: transparent;
+            cursor: pointer;
+            position: relative;
+            transition: all 150ms ease;
+        }
+        .custom-checkbox:checked {
+            background-color: #E11D48;
+            border-color: #E11D48;
+        }
+        .custom-checkbox:focus-visible {
+            outline: 2px solid #E11D48;
+            outline-offset: 2px;
+        }
+        .custom-checkbox:checked::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-size: 11px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Skeleton Loader */
+        .skeleton {
+            background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s infinite;
+        }
+        @keyframes skeleton-loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        /* Utilities for view switching */
+        .fade-transition {
+            transition: opacity 250ms ease-in-out, transform 250ms ease-in-out;
+        }
+        .fade-out {
+            opacity: 0;
+            transform: translateY(4px);
+            pointer-events: none;
+        }
+        .fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center font-sans overflow-y-auto px-4 py-8">
+    
+    <main class="w-full max-w-[420px] mx-auto flex flex-col items-center justify-center relative z-10">
+        
+        <!-- Header -->
+        <header class="flex flex-col items-center mb-8 text-center max-w-[340px]">
+            <div class="w-14 h-14 bg-gradient-to-br from-[#1e293b] to-[#0f172a] border border-white/10 rounded-[16px] flex items-center justify-center shadow-lg mb-4">
+                <span class="material-symbols-outlined text-accent text-[28px]" aria-hidden="true">admin_panel_settings</span>
+            </div>
+            <h1 class="fluid-title font-bold tracking-tight text-textPrimary mb-1">ThreadGuard</h1>
+            <h2 class="fluid-subtitle font-medium text-accent tracking-wide uppercase mb-3">
+                <span class="lang-en">Your Voice, Your Rights</span>
+                <span class="lang-hi hindi-text">आपकी आवाज़, आपका हक़</span>
+                <span class="lang-bn bengali-text">আপনার কণ্ঠস্বর, আপনার অধিকার</span>
+                <span class="lang-ta tamil-text">உங்கள் குரல், உங்கள் உரிமை</span>
+            </h2>
+            <p class="fluid-body text-textSecondary text-balance">
+                <span class="lang-en">Securely report and track issues anonymously.</span>
+                <span class="lang-hi hindi-text">सुरक्षित रूप से गुमनाम तरीके से समस्याओं की रिपोर्ट करें और ट्रैक करें।</span>
+                <span class="lang-bn bengali-text">বেনামে নিরাপদভাবে সমস্যাগুলি রিপোর্ট করুন এবং ট্র্যাক করুন।</span>
+                <span class="lang-ta tamil-text">பாதுகாப்பாகவும் அநாமதேயமாகவும் புகாரளித்து கண்காணிக்கவும்.</span>
+            </p>
+            
+            <!-- Tiny Trust Badges -->
+            <div class="flex flex-wrap justify-center items-center gap-3 mt-4 text-[10px] uppercase tracking-widest text-textSecondary/70 font-medium">
+                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]" aria-hidden="true">lock</span> 
+                    <span class="lang-en">Encrypted</span>
+                    <span class="lang-hi hindi-text">एन्क्रिप्टेड</span>
+                    <span class="lang-bn bengali-text">এনক্রিপ্ট করা</span>
+                    <span class="lang-ta tamil-text">குறியாக்கம்</span>
+                </span>
+                <span class="w-1 h-1 rounded-full bg-textSecondary/30" aria-hidden="true"></span>
+                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]" aria-hidden="true">visibility_off</span> 
+                    <span class="lang-en">Anonymous</span>
+                    <span class="lang-hi hindi-text">गुमनाम</span>
+                    <span class="lang-bn bengali-text">বেনামী</span>
+                    <span class="lang-ta tamil-text">அநாமதேய</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- Glass Card Structure -->
+        <article class="glass-card rounded-[24px] p-6 sm:p-8 flex flex-col gap-8">
+            
+            <!-- Language Switcher -->
+            <nav class="flex p-1 bg-[#0B1020]/80 rounded-xl border border-white/5" aria-label="Language selection">
+                <button data-lang="en" class="lang-btn flex-1 min-h-[44px] flex items-center justify-center rounded-lg bg-card border border-white/10 shadow text-textPrimary text-[12px] font-semibold tracking-wider transition-all duration-200 focus-visible:ring-2 focus-visible:ring-accent outline-none">EN</button>
+                <button data-lang="hi" class="lang-btn flex-1 min-h-[44px] flex items-center justify-center rounded-lg text-textSecondary hover:text-textPrimary hover:bg-white/5 text-[12px] font-semibold tracking-wider transition-all duration-200 focus-visible:ring-2 focus-visible:ring-accent outline-none hindi-text">हिं</button>
+                <button data-lang="bn" class="lang-btn flex-1 min-h-[44px] flex items-center justify-center rounded-lg text-textSecondary hover:text-textPrimary hover:bg-white/5 text-[12px] font-semibold tracking-wider transition-all duration-200 focus-visible:ring-2 focus-visible:ring-accent outline-none bengali-text">বাং</button>
+                <button data-lang="ta" class="lang-btn flex-1 min-h-[44px] flex items-center justify-center rounded-lg text-textSecondary hover:text-textPrimary hover:bg-white/5 text-[12px] font-semibold tracking-wider transition-all duration-200 focus-visible:ring-2 focus-visible:ring-accent outline-none tamil-text">தமி</button>
+            </nav>
+
+            <div class="relative min-h-[300px]" id="viewsContainer">
+                <!-- Login Form (Default) -->
+                <form id="loginForm" class="absolute inset-0 flex flex-col gap-6 fade-transition fade-in" aria-label="Login form">
+                    
+                    <div class="flex flex-col gap-2">
+                        <label for="phoneInput" class="fluid-label font-medium text-textSecondary ml-1">
+                            <span class="lang-en">Mobile Number</span>
+                            <span class="lang-hi hindi-text">मोबाइल नंबर</span>
+                            <span class="lang-bn bengali-text">মোবাইল নম্বর</span>
+                            <span class="lang-ta tamil-text">கைபேசி எண்</span>
+                        </label>
+                        <div class="flex items-stretch bg-[#0f1524] border border-white/10 hover:border-white/20 rounded-xl focus-within:border-accent/50 focus-within:ring-1 focus-within:ring-accent/50 transition-all duration-200 overflow-hidden group">
+                            <div class="flex items-center justify-center px-4 border-r border-white/10 bg-[#0f1524] shrink-0 min-w-[90px]">
+                                <span class="text-textPrimary fluid-body font-medium flex items-center gap-2 whitespace-nowrap">
+                                    <span class="text-lg leading-none" aria-hidden="true">🇮🇳</span> 
+                                    <span>+91</span>
+                                </span>
+                            </div>
+                            <input id="phoneInput" type="tel" required aria-required="true" class="flex-grow w-full bg-transparent py-4 px-4 text-textPrimary fluid-body font-medium focus:outline-none placeholder-textSecondary/40" placeholder="00000 00000">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 ml-1">
+                            <label for="passwordInput" class="fluid-label font-medium text-textSecondary">
+                                <span class="lang-en">Password</span>
+                                <span class="lang-hi hindi-text">पासवर्ड</span>
+                                <span class="lang-bn bengali-text">পাসওয়ার্ড</span>
+                                <span class="lang-ta tamil-text">கடவுச்சொல்</span>
+                            </label>
+                            <a href="#" class="fluid-label font-medium text-accent hover:text-accentHover transition-colors duration-200 focus-visible:outline-none focus-visible:underline rounded">
+                                <span class="lang-en">Forgot password?</span>
+                                <span class="lang-hi hindi-text">पासवर्ड भूल गए?</span>
+                                <span class="lang-bn bengali-text">পাসওয়ার্ড ভুলে গেছেন?</span>
+                                <span class="lang-ta tamil-text">கடவுச்சொல்லை மறந்துவிட்டீர்களா?</span>
+                            </a>
+                        </div>
+                        <div class="relative flex items-center bg-[#0f1524] border border-white/10 hover:border-white/20 rounded-xl focus-within:border-accent/50 focus-within:ring-1 focus-within:ring-accent/50 transition-all duration-200 overflow-hidden group">
+                            <input id="passwordInput" type="password" required aria-required="true" class="flex-grow w-full bg-transparent py-4 pl-4 pr-12 text-textPrimary fluid-body font-medium tracking-widest focus:outline-none placeholder-textSecondary/40" placeholder="••••••••">
+                            <button id="togglePasswordBtn" type="button" aria-label="Toggle password visibility" class="absolute right-0 inset-y-0 px-4 flex items-center justify-center text-textSecondary hover:text-textPrimary transition-colors duration-200 focus-visible:outline-none focus-visible:text-textPrimary">
+                                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility_off</span>
+                            </button>
+                        </div>
+                        <!-- General error space -->
+                        <p id="loginError" class="hidden text-accent text-[12px] ml-1 mt-1 font-medium transition-opacity duration-200 opacity-0" aria-live="polite"></p>
+                    </div>
+
+                    <div class="flex items-start gap-3 ml-1 mt-1">
+                        <input type="checkbox" id="remember" class="custom-checkbox mt-[2px]">
+                        <label for="remember" class="fluid-label text-textSecondary select-none cursor-pointer">
+                            <span class="lang-en">Remember me for 30 days</span>
+                            <span class="lang-hi hindi-text">30 दिनों तक याद रखें</span>
+                            <span class="lang-bn bengali-text">30 দিনের জন্য মনে রাখুন</span>
+                            <span class="lang-ta tamil-text">30 நாட்களுக்கு என்னை நினைவில் கொள்க</span>
+                        </label>
+                    </div>
+
+                    <div class="flex flex-col gap-4 mt-2">
+                        <button type="submit" class="relative overflow-hidden w-full bg-gradient-to-r from-accent to-[#BE123C] text-white min-h-[52px] px-6 rounded-xl fluid-btn font-semibold shadow-[0_4px_15px_rgba(225,29,72,0.25)] hover:shadow-[0_6px_20px_rgba(225,29,72,0.4)] transform hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.98] transition-all duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:ring-accent outline-none flex justify-center items-center">
+                            <span class="lang-en">Continue Securely</span>
+                            <span class="lang-hi hindi-text">सुरक्षित रूप से आगे बढ़ें</span>
+                            <span class="lang-bn bengali-text">নিরাপদে চালিয়ে যান</span>
+                            <span class="lang-ta tamil-text">பாதுகாப்பாக தொடரவும்</span>
+                        </button>
+                        
+                        <button type="button" onclick="switchView('otpRequestForm')" class="w-full bg-transparent border border-white/10 text-textSecondary hover:text-textPrimary hover:bg-white/5 min-h-[52px] px-6 rounded-xl fluid-btn font-medium transition-all duration-200 focus-visible:ring-2 focus-visible:ring-white outline-none flex justify-center items-center">
+                            <span class="lang-en">Login with OTP</span>
+                            <span class="lang-hi hindi-text">OTP से लॉगिन करें</span>
+                            <span class="lang-bn bengali-text">OTP দিয়ে লগইন করুন</span>
+                            <span class="lang-ta tamil-text">OTP உடன் உள்நுழையவும்</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- OTP Request Form -->
+                <form id="otpRequestForm" class="absolute inset-0 flex flex-col gap-6 fade-transition fade-out hidden" aria-label="OTP Request form">
+                    
+                    <div class="flex flex-col gap-2">
+                        <label for="otpPhoneInput" class="fluid-label font-medium text-textSecondary ml-1">
+                            <span class="lang-en">Mobile Number for OTP</span>
+                            <span class="lang-hi hindi-text">OTP के लिए मोबाइल नंबर</span>
+                            <span class="lang-bn bengali-text">OTP এর জন্য মোবাইল নম্বর</span>
+                            <span class="lang-ta tamil-text">OTP க்கான மொபைல் எண்</span>
+                        </label>
+                        <div class="flex items-stretch bg-[#0f1524] border border-white/10 hover:border-white/20 rounded-xl focus-within:border-accent/50 focus-within:ring-1 focus-within:ring-accent/50 transition-all duration-200 overflow-hidden group">
+                            <div class="flex items-center justify-center px-4 border-r border-white/10 bg-[#0f1524] shrink-0 min-w-[90px]">
+                                <span class="text-textPrimary fluid-body font-medium flex items-center gap-2 whitespace-nowrap">
+                                    <span class="text-lg leading-none" aria-hidden="true">🇮🇳</span> 
+                                    <span>+91</span>
+                                </span>
+                            </div>
+                            <input id="otpPhoneInput" type="tel" required aria-required="true" class="flex-grow w-full bg-transparent py-4 px-4 text-textPrimary fluid-body font-medium focus:outline-none placeholder-textSecondary/40" placeholder="00000 00000">
+                        </div>
+                        <p id="otpRequestError" class="hidden text-accent text-[12px] ml-1 mt-1 font-medium opacity-0" aria-live="polite"></p>
+                    </div>
+
+                    <div class="flex flex-col gap-4 mt-auto pt-4">
+                        <button type="submit" class="relative overflow-hidden w-full bg-gradient-to-r from-accent to-[#BE123C] text-white min-h-[52px] px-6 rounded-xl fluid-btn font-semibold shadow-[0_4px_15px_rgba(225,29,72,0.25)] hover:shadow-[0_6px_20px_rgba(225,29,72,0.4)] transform hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.98] transition-all duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:ring-accent outline-none flex justify-center items-center">
+                            <span class="lang-en">Send OTP</span>
+                            <span class="lang-hi hindi-text">OTP भेजें</span>
+                            <span class="lang-bn bengali-text">OTP পাঠান</span>
+                            <span class="lang-ta tamil-text">OTP அனுப்பவும்</span>
+                        </button>
+                        
+                        <button type="button" onclick="switchView('loginForm')" class="w-full bg-transparent text-textSecondary hover:text-textPrimary min-h-[52px] px-6 rounded-xl fluid-btn font-medium transition-all duration-200 outline-none flex justify-center items-center">
+                            <span class="material-symbols-outlined mr-2 text-[18px]">arrow_back</span>
+                            <span class="lang-en">Back to Password Login</span>
+                            <span class="lang-hi hindi-text">पासवर्ड लॉगिन पर वापस जाएँ</span>
+                            <span class="lang-bn bengali-text">পাসওয়ার্ড লগইনে ফিরে যান</span>
+                            <span class="lang-ta tamil-text">கடவுச்சொல் உள்நுழைவுக்குத் திரும்பு</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- OTP Verify Form -->
+                <form id="otpVerifyForm" class="absolute inset-0 flex flex-col gap-6 fade-transition fade-out hidden" aria-label="OTP Verification form">
+                    
+                    <div class="flex flex-col gap-2 text-center mb-2">
+                        <p class="fluid-body text-textSecondary">
+                            <span class="lang-en">Enter the 4-digit code sent to</span>
+                            <span class="lang-hi hindi-text">को भेजा गया 4-अंकीय कोड दर्ज करें</span>
+                            <span class="lang-bn bengali-text">এ পাঠানো ৪-অঙ্কের কোড লিখুন</span>
+                            <span class="lang-ta tamil-text">அனுப்பப்பட்ட 4 இலக்க குறியீட்டை உள்ளிடவும்</span>
+                        </p>
+                        <p id="verifyPhoneDisplay" class="fluid-title font-semibold text-textPrimary">+91 00000 00000</p>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <div class="flex items-center bg-[#0f1524] border border-white/10 hover:border-white/20 rounded-xl focus-within:border-accent/50 focus-within:ring-1 focus-within:ring-accent/50 transition-all duration-200 overflow-hidden group">
+                            <input id="otpInput" type="text" maxlength="4" required aria-required="true" class="flex-grow w-full bg-transparent py-4 px-4 text-center text-textPrimary fluid-title font-bold tracking-[0.5em] focus:outline-none placeholder-textSecondary/40" placeholder="••••">
+                        </div>
+                        <p id="otpVerifyError" class="hidden text-accent text-[12px] ml-1 mt-1 font-medium opacity-0" aria-live="polite"></p>
+                    </div>
+
+                    <div class="flex flex-col gap-4 mt-auto pt-4">
+                        <button type="submit" class="relative overflow-hidden w-full bg-gradient-to-r from-accent to-[#BE123C] text-white min-h-[52px] px-6 rounded-xl fluid-btn font-semibold shadow-[0_4px_15px_rgba(225,29,72,0.25)] hover:shadow-[0_6px_20px_rgba(225,29,72,0.4)] transform hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.98] transition-all duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:ring-accent outline-none flex justify-center items-center">
+                            <span class="lang-en">Verify & Login</span>
+                            <span class="lang-hi hindi-text">सत्यापित करें और लॉगिन करें</span>
+                            <span class="lang-bn bengali-text">যাচাই করুন এবং লগইন করুন</span>
+                            <span class="lang-ta tamil-text">சரிபார்த்து உள்நுழையவும்</span>
+                        </button>
+                        
+                        <div class="flex justify-between px-2">
+                            <button type="button" onclick="switchView('otpRequestForm')" class="text-textSecondary hover:text-textPrimary fluid-label font-medium transition-colors">
+                                <span class="lang-en">Change Number</span>
+                                <span class="lang-hi hindi-text">नंबर बदलें</span>
+                                <span class="lang-bn bengali-text">নম্বর পরিবর্তন করুন</span>
+                                <span class="lang-ta tamil-text">எண்ணை மாற்றவும்</span>
+                            </button>
+                            <button type="button" class="text-accent hover:text-accentHover fluid-label font-medium transition-colors">
+                                <span class="lang-en">Resend Code</span>
+                                <span class="lang-hi hindi-text">कोड पुनः भेजें</span>
+                                <span class="lang-bn bengali-text">কোডটি আবার পাঠান</span>
+                                <span class="lang-ta tamil-text">குறியீட்டை மீண்டும் அனுப்பு</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Registration Form -->
+                <form id="registerForm" class="absolute inset-0 flex flex-col gap-6 fade-transition fade-out hidden" aria-label="Registration form">
+                    
+                    <div class="flex flex-col gap-2">
+                        <label for="regPhoneInput" class="fluid-label font-medium text-textSecondary ml-1">
+                            <span class="lang-en">Mobile Number</span>
+                            <span class="lang-hi hindi-text">मोबाइल नंबर</span>
+                            <span class="lang-bn bengali-text">মোবাইল নম্বর</span>
+                            <span class="lang-ta tamil-text">கைபேசி எண்</span>
+                        </label>
+                        <div class="flex items-stretch bg-[#0f1524] border border-white/10 hover:border-white/20 rounded-xl focus-within:border-accent/50 focus-within:ring-1 focus-within:ring-accent/50 transition-all duration-200 overflow-hidden group">
+                            <div class="flex items-center justify-center px-4 border-r border-white/10 bg-[#0f1524] shrink-0 min-w-[90px]">
+                                <span class="text-textPrimary fluid-body font-medium flex items-center gap-2 whitespace-nowrap">
+                                    <span class="text-lg leading-none" aria-hidden="true">🇮🇳</span> 
+                                    <span>+91</span>
+                                </span>
+                            </div>
+                            <input id="regPhoneInput" type="tel" required aria-required="true" class="flex-grow w-full bg-transparent py-4 px-4 text-textPrimary fluid-body font-medium focus:outline-none placeholder-textSecondary/40" placeholder="00000 00000">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <label for="regPasswordInput" class="fluid-label font-medium text-textSecondary ml-1">
+                            <span class="lang-en">Create Password</span>
+                            <span class="lang-hi hindi-text">पासवर्ड बनाएं</span>
+                            <span class="lang-bn bengali-text">পাসওয়ার্ড তৈরি করুন</span>
+                            <span class="lang-ta tamil-text">கடவுச்சொல்லை உருவாக்கவும்</span>
+                        </label>
+                        <div class="relative flex items-center bg-[#0f1524] border border-white/10 hover:border-white/20 rounded-xl focus-within:border-accent/50 focus-within:ring-1 focus-within:ring-accent/50 transition-all duration-200 overflow-hidden group">
+                            <input id="regPasswordInput" type="password" required aria-required="true" class="flex-grow w-full bg-transparent py-4 pl-4 pr-12 text-textPrimary fluid-body font-medium tracking-widest focus:outline-none placeholder-textSecondary/40" placeholder="••••••••">
+                        </div>
+                        <p id="registerError" class="hidden text-accent text-[12px] ml-1 mt-1 font-medium opacity-0" aria-live="polite"></p>
+                    </div>
+
+                    <div class="flex flex-col gap-4 mt-auto pt-2">
+                        <button type="submit" class="relative overflow-hidden w-full bg-gradient-to-r from-accent to-[#BE123C] text-white min-h-[52px] px-6 rounded-xl fluid-btn font-semibold shadow-[0_4px_15px_rgba(225,29,72,0.25)] hover:shadow-[0_6px_20px_rgba(225,29,72,0.4)] transform hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.98] transition-all duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:ring-accent outline-none flex justify-center items-center">
+                            <span class="lang-en">Create Account</span>
+                            <span class="lang-hi hindi-text">खाता बनाएं</span>
+                            <span class="lang-bn bengali-text">অ্যাকাউন্ট তৈরি করুন</span>
+                            <span class="lang-ta tamil-text">கணக்கை உருவாக்கவும்</span>
+                        </button>
+                        
+                        <button type="button" onclick="switchView('loginForm')" class="w-full bg-transparent text-textSecondary hover:text-textPrimary min-h-[52px] px-6 rounded-xl fluid-btn font-medium transition-all duration-200 outline-none flex justify-center items-center">
+                            <span class="material-symbols-outlined mr-2 text-[18px]">arrow_back</span>
+                            <span class="lang-en">Back to Login</span>
+                            <span class="lang-hi hindi-text">लॉगिन पर वापस जाएँ</span>
+                            <span class="lang-bn bengali-text">লগইনে ফিরে যান</span>
+                            <span class="lang-ta tamil-text">உள்நுழைவுக்குத் திரும்பு</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Skeleton Loader -->
+                <div id="skeletonArea" class="absolute inset-0 flex-col gap-6 fade-transition fade-out hidden" aria-hidden="true">
+                    <div class="flex flex-col gap-2">
+                        <div class="skeleton h-4 w-24 rounded"></div>
+                        <div class="skeleton h-[56px] w-full rounded-xl"></div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <div class="flex justify-between">
+                            <div class="skeleton h-4 w-20 rounded"></div>
+                            <div class="skeleton h-4 w-28 rounded"></div>
+                        </div>
+                        <div class="skeleton h-[56px] w-full rounded-xl"></div>
+                    </div>
+                    <div class="skeleton h-[52px] w-full rounded-xl mt-4"></div>
+                    
+                    <div class="flex justify-center items-center gap-2 mt-4 opacity-70">
+                        <span class="material-symbols-outlined animate-spin text-accent text-sm">sync</span>
+                        <span class="text-[11px] font-medium tracking-widest uppercase text-textSecondary">
+                            <span class="lang-en">Establishing Secure Connection...</span>
+                            <span class="lang-hi hindi-text">सुरक्षित कनेक्शन स्थापित किया जा रहा है...</span>
+                            <span class="lang-bn bengali-text">নিরাপদ সংযোগ স্থাপন করা হচ্ছে...</span>
+                            <span class="lang-ta tamil-text">பாதுகாப்பான இணைப்பை நிறுவுகிறது...</span>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Trust Strip Footer -->
+            <div class="grid grid-cols-4 gap-2 text-center border-t border-white/5 pt-8 mt-2">
+                <div class="flex flex-col items-center gap-2 opacity-60 hover:opacity-100 transition-opacity duration-200">
+                    <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">lock</span>
+                    <span class="fluid-tiny uppercase tracking-widest text-textPrimary font-semibold">
+                        <span class="lang-en">Encrypted</span>
+                        <span class="lang-hi hindi-text">एन्क्रिप्टेड</span>
+                        <span class="lang-bn bengali-text">এনক্রিপ্ট করা</span>
+                        <span class="lang-ta tamil-text">குறியாக்கம்</span>
+                    </span>
+                </div>
+                <div class="flex flex-col items-center gap-2 opacity-60 hover:opacity-100 transition-opacity duration-200">
+                    <span class="material-symbols-outlined text-[18px] text-accentBlue" aria-hidden="true">shield_person</span>
+                    <span class="fluid-tiny uppercase tracking-widest text-textPrimary font-semibold">
+                        <span class="lang-en">Protected</span>
+                        <span class="lang-hi hindi-text">संरक्षित</span>
+                        <span class="lang-bn bengali-text">সুরক্ষিত</span>
+                        <span class="lang-ta tamil-text">பாதுகாக்கப்பட்டது</span>
+                    </span>
+                </div>
+                <div class="flex flex-col items-center gap-2 opacity-60 hover:opacity-100 transition-opacity duration-200">
+                    <span class="material-symbols-outlined text-[18px] text-textPrimary" aria-hidden="true">verified_user</span>
+                    <span class="fluid-tiny uppercase tracking-widest text-textPrimary font-semibold">
+                        <span class="lang-en">Secure</span>
+                        <span class="lang-hi hindi-text">सुरक्षित</span>
+                        <span class="lang-bn bengali-text">নিরাপদ</span>
+                        <span class="lang-ta tamil-text">பாதுகாப்பானது</span>
+                    </span>
+                </div>
+                <div class="flex flex-col items-center gap-2 opacity-60 hover:opacity-100 transition-opacity duration-200">
+                    <span class="material-symbols-outlined text-[18px] text-textSecondary" aria-hidden="true">visibility_off</span>
+                    <span class="fluid-tiny uppercase tracking-widest text-textPrimary font-semibold">
+                        <span class="lang-en">Anonymous</span>
+                        <span class="lang-hi hindi-text">गुमनाम</span>
+                        <span class="lang-bn bengali-text">বেনামী</span>
+                        <span class="lang-ta tamil-text">அநாமதேய</span>
+                    </span>
+                </div>
+            </div>
+
+        </article>
+
+        <!-- Create Account Link -->
+        <footer id="footerArea" class="text-center mt-8 fade-transition fade-in">
+            <p class="fluid-body text-textSecondary">
+                <span class="lang-en">New here?</span>
+                <span class="lang-hi hindi-text">यहाँ नए हैं?</span>
+                <span class="lang-bn bengali-text">এখানে নতুন?</span>
+                <span class="lang-ta tamil-text">இங்கு புதியவரா?</span>
+                <a href="#" onclick="switchView('registerForm')" class="text-textPrimary font-medium hover:text-accent transition-colors duration-200 ml-1 focus-visible:outline-none focus-visible:underline rounded px-1">
+                    <span class="lang-en">Create an account</span>
+                    <span class="lang-hi hindi-text">खाता बनाएं</span>
+                    <span class="lang-bn bengali-text">একটি অ্যাকাউন্ট তৈরি করুন</span>
+                    <span class="lang-ta tamil-text">ஒரு கணக்கை உருவாக்கவும்</span>
+                </a>
+            </p>
+        </footer>
+    </main>
+
+    <script>
+        // View Management Logic
+        const views = ['loginForm', 'registerForm', 'otpRequestForm', 'otpVerifyForm', 'skeletonArea'];
+        let activeView = 'loginForm';
+        let currentPhoneForOtp = '';
+
+        function switchView(targetViewId) {
+            if (activeView === targetViewId) return;
+
+            // Hide footer if we are not on login form
+            const footer = document.getElementById('footerArea');
+            if (targetViewId === 'loginForm') {
+                footer.classList.remove('fade-out');
+                footer.classList.add('fade-in');
+            } else {
+                footer.classList.remove('fade-in');
+                footer.classList.add('fade-out');
+            }
+
+            // Ensure container height adapts smoothly to the new view
+            const container = document.getElementById('viewsContainer');
+            const targetEl = document.getElementById(targetViewId);
+            
+            // Fade out current
+            const currentEl = document.getElementById(activeView);
+            if (currentEl) {
+                currentEl.classList.remove('fade-in');
+                currentEl.classList.add('fade-out');
+                setTimeout(() => {
+                    currentEl.classList.add('hidden');
+                    currentEl.classList.remove('absolute', 'inset-0'); // prevent old views from messing with height
+                }, 250);
+            }
+
+            // Set up container height before fade in
+            setTimeout(() => {
+                targetEl.classList.remove('hidden');
+                targetEl.classList.add('absolute', 'inset-0'); // make absolute so it overlays
+                // Update container min-height to match target content exactly so it doesn't clip
+                // Small trick: remove absolute temporarily to measure
+                targetEl.classList.remove('absolute', 'inset-0');
+                const newHeight = targetEl.offsetHeight;
+                container.style.height = newHeight + 'px';
+                targetEl.classList.add('absolute', 'inset-0');
+
+                // Fade in target
+                setTimeout(() => {
+                    targetEl.classList.remove('fade-out');
+                    targetEl.classList.add('fade-in');
+                }, 50);
+            }, 250);
+
+            activeView = targetViewId;
+        }
+
+        // Language Selector Logic
+        const langBtns = document.querySelectorAll('.lang-btn');
+        langBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const selectedLang = btn.getAttribute('data-lang');
+                
+                // Reset styles
+                langBtns.forEach(b => {
+                    const isHi = b.getAttribute('data-lang') === 'hi';
+                    const isBn = b.getAttribute('data-lang') === 'bn';
+                    const isTa = b.getAttribute('data-lang') === 'ta';
+                    let fClass = isHi ? 'hindi-text' : isBn ? 'bengali-text' : isTa ? 'tamil-text' : '';
+                    b.className = `lang-btn flex-1 min-h-[44px] flex items-center justify-center rounded-lg text-textSecondary hover:text-textPrimary hover:bg-white/5 text-[12px] font-semibold tracking-wider transition-all duration-200 focus-visible:ring-2 focus-visible:ring-accent outline-none ${fClass}`;
+                });
+                
+                // Active style
+                const isHi = selectedLang === 'hi';
+                const isBn = selectedLang === 'bn';
+                const isTa = selectedLang === 'ta';
+                let aFClass = isHi ? 'hindi-text' : isBn ? 'bengali-text' : isTa ? 'tamil-text' : '';
+                btn.className = `lang-btn flex-1 min-h-[44px] flex items-center justify-center rounded-lg bg-card border border-white/10 shadow text-textPrimary text-[12px] font-semibold tracking-wider transition-all duration-200 focus-visible:ring-2 focus-visible:ring-accent outline-none ${aFClass}`;
+                
+                // Toggle visible language spans
+                document.querySelectorAll('[class*="lang-"]').forEach(el => {
+                    if(el.classList.contains('lang-btn')) return;
+                    if(el.classList.contains(`lang-${selectedLang}`)) {
+                        el.style.display = 'inline-block';
+                    } else {
+                        el.style.display = 'none';
+                    }
+                });
+
+                // Update container height
+                setTimeout(() => {
+                    const targetEl = document.getElementById(activeView);
+                    targetEl.classList.remove('absolute', 'inset-0');
+                    const newHeight = targetEl.offsetHeight;
+                    document.getElementById('viewsContainer').style.height = newHeight + 'px';
+                    targetEl.classList.add('absolute', 'inset-0');
+                }, 50);
+            });
+        });
+
+        // Toggle Password Visibility
+        const toggleBtn = document.getElementById('togglePasswordBtn');
+        const passInput = document.getElementById('passwordInput');
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                const isPass = passInput.type === 'password';
+                passInput.type = isPass ? 'text' : 'password';
+                toggleBtn.innerHTML = `<span class="material-symbols-outlined text-[20px]" aria-hidden="true">${isPass ? 'visibility' : 'visibility_off'}</span>`;
+            });
+        }
+
+        // Helper: Show Error
+        function showError(elementId, msg) {
+            const el = document.getElementById(elementId);
+            el.textContent = msg;
+            el.style.display = 'block';
+            setTimeout(() => el.style.opacity = '1', 10);
+            // Adjust height
+            setTimeout(() => {
+                const targetEl = document.getElementById(activeView);
+                targetEl.classList.remove('absolute', 'inset-0');
+                document.getElementById('viewsContainer').style.height = targetEl.offsetHeight + 'px';
+                targetEl.classList.add('absolute', 'inset-0');
+            }, 50);
+        }
+        function hideError(elementId) {
+            const el = document.getElementById(elementId);
+            el.style.opacity = '0';
+            setTimeout(() => el.style.display = 'none', 200);
+        }
+
+        // ==========================================
+        // 1. Password Login Submit
+        // ==========================================
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideError('loginError');
+
+            const phone = document.getElementById('phoneInput').value;
+            const password = passInput.value;
+            
+            if(phone.length < 10) {
+                showError('loginError', "Please enter a valid mobile number.");
+                return;
+            }
+
+            const prevView = activeView;
+            switchView('skeletonArea');
+
+            const formData = new URLSearchParams();
+            formData.append('username', phone);
+            formData.append('password', password);
+            
+            try {
+                const response = await fetch('http://localhost:8000/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: formData
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    localStorage.setItem('auth_token', data.access_token);
+                    setTimeout(() => { window.location.href = 'file_a_complaint_2.html'; }, 1000);
+                } else {
+                    switchView(prevView);
+                    setTimeout(() => showError('loginError', 'Authentication failed. Check credentials.'), 300);
+                }
+            } catch (error) {
+                switchView(prevView);
+                setTimeout(() => showError('loginError', 'Connection error. Server is unreachable.'), 300);
+            }
+        });
+
+        // ==========================================
+        // 2. Registration Submit
+        // ==========================================
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideError('registerError');
+
+            const phone = document.getElementById('regPhoneInput').value;
+            const password = document.getElementById('regPasswordInput').value;
+
+            if(phone.length < 10) {
+                showError('registerError', "Please enter a valid mobile number.");
+                return;
+            }
+            if(password.length < 6) {
+                showError('registerError', "Password must be at least 6 characters.");
+                return;
+            }
+
+            const prevView = activeView;
+            switchView('skeletonArea');
+
+            const formData = new URLSearchParams();
+            formData.append('username', phone);
+            formData.append('password', password);
+            
+            try {
+                const response = await fetch('http://localhost:8000/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: formData
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    localStorage.setItem('auth_token', data.access_token);
+                    setTimeout(() => { window.location.href = 'file_a_complaint_2.html'; }, 1000);
+                } else {
+                    switchView(prevView);
+                    setTimeout(() => showError('registerError', 'Registration failed. Try again.'), 300);
+                }
+            } catch (error) {
+                switchView(prevView);
+                setTimeout(() => showError('registerError', 'Connection error. Server is unreachable.'), 300);
+            }
+        });
+
+        // ==========================================
+        // 3. OTP Request Submit
+        // ==========================================
+        document.getElementById('otpRequestForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideError('otpRequestError');
+
+            const phone = document.getElementById('otpPhoneInput').value;
+
+            if(phone.length < 10) {
+                showError('otpRequestError', "Please enter a valid mobile number.");
+                return;
+            }
+
+            const prevView = activeView;
+            switchView('skeletonArea');
+
+            const formData = new URLSearchParams();
+            formData.append('phone', phone);
+            
+            try {
+                const response = await fetch('http://localhost:8000/api/auth/send_otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: formData
+                });
+                
+                if (response.ok) {
+                    currentPhoneForOtp = phone;
+                    document.getElementById('verifyPhoneDisplay').textContent = "+91 " + phone;
+                    setTimeout(() => { switchView('otpVerifyForm'); }, 600);
+                } else {
+                    switchView(prevView);
+                    setTimeout(() => showError('otpRequestError', 'Failed to send OTP. Try again.'), 300);
+                }
+            } catch (error) {
+                switchView(prevView);
+                setTimeout(() => showError('otpRequestError', 'Connection error. Server is unreachable.'), 300);
+            }
+        });
+
+        // ==========================================
+        // 4. OTP Verify Submit
+        // ==========================================
+        document.getElementById('otpVerifyForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideError('otpVerifyError');
+
+            const otp = document.getElementById('otpInput').value;
+
+            if(otp.length !== 4) {
+                showError('otpVerifyError', "Please enter the 4-digit code.");
+                return;
+            }
+
+            const prevView = activeView;
+            switchView('skeletonArea');
+
+            const formData = new URLSearchParams();
+            formData.append('phone', currentPhoneForOtp);
+            formData.append('otp', otp);
+            
+            try {
+                const response = await fetch('http://localhost:8000/api/auth/verify_otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: formData
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    localStorage.setItem('auth_token', data.access_token);
+                    setTimeout(() => { window.location.href = 'file_a_complaint_2.html'; }, 1000);
+                } else {
+                    switchView(prevView);
+                    setTimeout(() => showError('otpVerifyError', 'Invalid OTP. Please try again.'), 300);
+                }
+            } catch (error) {
+                switchView(prevView);
+                setTimeout(() => showError('otpVerifyError', 'Connection error. Server is unreachable.'), 300);
+            }
+        });
+
+        // Initial setup for view heights
+        window.addEventListener('DOMContentLoaded', () => {
+            const targetEl = document.getElementById('loginForm');
+            targetEl.classList.remove('absolute', 'inset-0');
+            document.getElementById('viewsContainer').style.height = targetEl.offsetHeight + 'px';
+            targetEl.classList.add('absolute', 'inset-0');
+            // Show initial display for language switching manually
+            document.querySelectorAll('.lang-en').forEach(el => el.style.display = 'inline-block');
+        });
+    </script>
+</body>
+</html>

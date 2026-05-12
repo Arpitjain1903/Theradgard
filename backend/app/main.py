@@ -1,11 +1,16 @@
 import logging
 import threading
 import os
+
+# Add ffmpeg to PATH so pydub doesn't throw a warning when imported
+os.environ["PATH"] += os.pathsep + r"C:\Users\arpit\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-8.1.1-full_build\bin"
+
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.routes import transcribe, analyze, agent
+from app.routes import transcribe, analyze, agent, auth
+from app.db import init_db
 
 logging.basicConfig(
     level=logging.INFO,
@@ -40,6 +45,9 @@ def _preload_models():
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    # Initialise SQLite schema (no-op if tables already exist)
+    init_db()
+    logger.info("[Startup] SQLite complaints.db ready.")
     # Background thread so uvicorn doesn't block on heavy model I/O
     t = threading.Thread(target=_preload_models, daemon=True)
     t.start()
@@ -55,14 +63,13 @@ app = FastAPI(
 )
 
 # CORS config
-# For demo: only dashboard origin. Override with ALLOWED_ORIGINS=comma,separated,urls
-_raw_origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:7860")
-ALLOWED_ORIGINS = [o.strip() for o in _raw_origins.split(",")]
+# For demo: allow all origins so local file:// execution works
+ALLOWED_ORIGINS = ["*"]
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -70,6 +77,7 @@ app.add_middleware(
 app.include_router(transcribe.router, prefix="/api")
 app.include_router(analyze.router, prefix="/api")
 app.include_router(agent.router, prefix="/api")
+app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
 
 
 @app.get("/")

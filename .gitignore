@@ -3,7 +3,6 @@ venv/
 .venv/
 env/
 backend/venv/
-dashboard/venv/
 
 # ── Python bytecode & caches ──────────────────────────────────────────────────
 __pycache__/
@@ -11,7 +10,6 @@ __pycache__/
 *.pyo
 *.pyd
 .egg-info/
-.eggs/
 dist/
 build/
 *.egg
@@ -20,7 +18,6 @@ build/
 .pytest_cache/
 .coverage
 htmlcov/
-.tox/
 
 # ── Environment / secrets ─────────────────────────────────────────────────────
 .env
@@ -47,14 +44,22 @@ GEMINI.md
 Thumbs.db
 desktop.ini
 
-# ── Git internals (never commit .git itself) ──────────────────────────────────
-.git/
-
 # ── Node ──────────────────────────────────────────────────────────────────────
 node_modules/
+package-lock.json
 
-# ── Data outputs (generated at runtime) ──────────────────────────────────────
+# ── Database files (generated at runtime — never commit) ─────────────────────
+backend/app/complaints.db
+chroma_data/
+
+# ── AI model weights (large binary files — download at runtime) ───────────────
+# Whisper & HuggingFace models are cached in ~/.cache/whisper & ~/.cache/huggingface
+# Never commit them to the repo.
+*.bin
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+
+# ── Runtime-generated data ────────────────────────────────────────────────────
 data/mock_email_log.jsonl
-
-
-

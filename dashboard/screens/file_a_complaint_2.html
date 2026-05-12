@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <title>File a Complaint - ThreadGuard</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts: Inter & Noto Sans (Multilingual) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Devanagari', 'Noto Sans Tamil', 'Noto Sans Bengali', 'Noto Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#050b14',
+                            card: '#0e1526',
+                            border: '#1e293b',
+                            accent: '#e11d48', // rose-600
+                            accentHover: '#f43f5e', // rose-500
+                        }
+                    },
+                    spacing: {
+                        '8px': '8px',
+                        '16px': '16px',
+                        '24px': '24px',
+                        '32px': '32px',
+                        '40px': '40px',
+                        '48px': '48px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Hide scrollbar for cleaner UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #e11d48;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 0 10px rgba(225, 29, 72, 0.5);
+            transition: transform 0.1s;
+        }
+        input[type=range]::-webkit-slider-thumb:active {
+            transform: scale(1.2);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #1e293b;
+            border-radius: 2px;
+        }
+        
+        /* Focus Outline Accessibility */
+        :focus-visible {
+            outline: 2px solid #e11d48;
+            outline-offset: 2px;
+        }
+
+        /* Abstract Background Pattern */
+        .bg-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Toast Animation */
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translate(-50%, 20px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-enter {
+            animation: slideUpFade 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-brand-navy text-slate-100 font-sans antialiased min-h-screen flex items-center justify-center p-0 md:p-8px relative overflow-hidden">
+    
+    <!-- Cinematic Background -->
+    <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900/40 via-brand-navy to-brand-navy"></div>
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-[400px] bg-rose-900/15 blur-[120px] rounded-full"></div>
+        <div class="absolute inset-0 bg-pattern opacity-50"></div>
+    </div>
+
+    <!-- Main Container Card -->
+    <div class="w-full max-w-[900px] md:w-[94vw] h-[100dvh] md:h-auto md:min-h-[85vh] max-h-screen bg-brand-card/80 backdrop-blur-2xl border-x-0 md:border md:border-brand-border relative z-10 overflow-hidden flex flex-col shadow-2xl md:rounded-3xl">
+        
+        <!-- Header -->
+        <header class="border-b border-brand-border p-16px flex items-center justify-between shrink-0 bg-brand-card/90">
+            <div class="flex items-center gap-16px">
+                <button aria-label="Go Back" onclick="window.history.back()" class="w-10 h-10 rounded-full border border-brand-border flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800/50 transition-colors min-h-[44px] min-w-[44px]">
+                    <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                </button>
+                <div class="flex flex-col">
+                    <h1 class="text-base font-semibold text-white leading-tight">File a Complaint</h1>
+                    <span class="text-[11px] text-slate-400 font-medium mt-0.5">शिकायत दर्ज करें • புகார் அளிக்கவும்</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-8px">
+                <!-- Language Pill -->
+                <div class="bg-slate-800 border border-brand-border text-slate-300 text-[10px] font-semibold px-2 py-1 rounded-md flex items-center gap-1 cursor-pointer hover:bg-slate-700 transition-colors" id="langSwitcher" title="Change Language">
+                    <span class="material-symbols-outlined text-[14px]">translate</span>
+                    <span id="currentLangLabel">EN</span>
+                </div>
+                <div class="hidden sm:flex bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-semibold px-2 py-1 rounded-md items-center gap-1" title="Encrypted Connection">
+                    <span class="material-symbols-outlined text-[14px]">shield</span>
+                    Secure
+                </div>
+                <div class="bg-brand-accent/10 text-brand-accent border border-brand-accent/20 text-[10px] font-semibold px-2 py-1 rounded-md flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[14px] fill">lock</span>
+                    Anonymous
+                </div>
+            </div>
+        </header>
+
+        <!-- Progress Indicator -->
+        <div class="w-full h-1 bg-brand-border shrink-0" aria-hidden="true">
+            <div id="formProgress" class="h-full bg-gradient-to-r from-rose-700 to-rose-500 w-[10%] rounded-r-full transition-all duration-500 ease-out"></div>
+        </div>
+
+        <!-- Scrollable Form Content -->
+        <main class="flex-1 overflow-y-auto p-16px md:p-32px flex flex-col gap-32px scroll-smooth no-scrollbar" id="mainFormArea">
+            
+            <!-- 1. Complaint Type Section -->
+            <section class="flex flex-col gap-8px" aria-labelledby="type-heading">
+                <h2 id="type-heading" class="text-xs font-semibold text-slate-400 uppercase tracking-widest">1. Complaint Type</h2>
+                <p class="text-sm text-slate-500 mb-8px">Swipe to select the primary issue you are facing.</p>
+                
+                <div class="flex overflow-x-auto snap-x snap-mandatory gap-8px pb-2 no-scrollbar" role="listbox" aria-label="Complaint Types" id="complaintTypeSlider">
+                    
+                    <button type="button" role="option" aria-selected="false" data-value="Wage Theft" class="snap-start shrink-0 w-36 min-h-[110px] bg-slate-800/40 hover:bg-slate-800 border border-brand-border hover:border-slate-600 rounded-2xl p-16px flex flex-col items-start gap-8px transition-all text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
+                        <span class="material-symbols-outlined text-slate-400 group-hover:text-white text-[24px] transition-colors">money_off</span>
+                        <div class="flex flex-col">
+                            <span class="font-medium text-sm text-slate-300 group-hover:text-white transition-colors">Wage Theft</span>
+                            <span class="text-[11px] text-slate-500 leading-tight mt-1">Unpaid or delayed wages</span>
+                        </div>
+                    </button>
+                    
+                    <button type="button" role="option" aria-selected="false" data-value="Child Labour" class="snap-start shrink-0 w-36 min-h-[110px] bg-slate-800/40 hover:bg-slate-800 border border-brand-border hover:border-slate-600 rounded-2xl p-16px flex flex-col items-start gap-8px transition-all text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
+                        <span class="material-symbols-outlined text-slate-400 group-hover:text-white text-[24px] transition-colors">child_care</span>
+                        <div class="flex flex-col">
+                            <span class="font-medium text-sm text-slate-300 group-hover:text-white transition-colors">Child Labour</span>
+                            <span class="text-[11px] text-slate-500 leading-tight mt-1">Underage workers</span>
+                        </div>
+                    </button>
+
+                    <button type="button" role="option" aria-selected="false" data-value="Safety Hazard" class="snap-start shrink-0 w-36 min-h-[110px] bg-slate-800/40 hover:bg-slate-800 border border-brand-border hover:border-slate-600 rounded-2xl p-16px flex flex-col items-start gap-8px transition-all text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
+                        <span class="material-symbols-outlined text-slate-400 group-hover:text-white text-[24px] transition-colors">warning</span>
+                        <div class="flex flex-col">
+                            <span class="font-medium text-sm text-slate-300 group-hover:text-white transition-colors">Safety Hazard</span>
+                            <span class="text-[11px] text-slate-500 leading-tight mt-1">Dangerous conditions</span>
+                        </div>
+                    </button>
+
+                    <button type="button" role="option" aria-selected="false" data-value="Verbal Abuse" class="snap-start shrink-0 w-36 min-h-[110px] bg-slate-800/40 hover:bg-slate-800 border border-brand-border hover:border-slate-600 rounded-2xl p-16px flex flex-col items-start gap-8px transition-all text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
+                        <span class="material-symbols-outlined text-slate-400 group-hover:text-white text-[24px] transition-colors">record_voice_over</span>
+                        <div class="flex flex-col">
+                            <span class="font-medium text-sm text-slate-300 group-hover:text-white transition-colors">Verbal Abuse</span>
+                            <span class="text-[11px] text-slate-500 leading-tight mt-1">Harassment or threats</span>
+                        </div>
+                    </button>
+
+                    <!-- Custom Option -->
+                    <button type="button" role="option" aria-selected="false" data-value="Custom" id="customCardBtn" class="snap-start shrink-0 w-36 min-h-[110px] bg-slate-800/40 hover:bg-slate-800 border border-brand-border hover:border-slate-600 rounded-2xl p-16px flex flex-col items-start gap-8px transition-all text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
+                        <span class="material-symbols-outlined text-slate-400 group-hover:text-white text-[24px] transition-colors">add_circle</span>
+                        <div class="flex flex-col">
+                            <span class="font-medium text-sm text-slate-300 group-hover:text-white transition-colors">+ Custom</span>
+                            <span class="text-[11px] text-slate-500 leading-tight mt-1">Other issues</span>
+                        </div>
+                    </button>
+                    
+                </div>
+                
+                <div id="customTypeContainer" class="overflow-hidden transition-all duration-300 origin-top max-h-0 opacity-0">
+                    <div class="pt-8px flex flex-col gap-1">
+                        <input type="text" id="customComplaintInput" placeholder="Enter your complaint category (e.g., Forced overtime)" class="w-full bg-slate-800/50 border border-brand-border rounded-xl px-16px min-h-[48px] text-sm focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors text-white placeholder:text-slate-500" aria-label="Custom complaint category">
+                        <span class="text-[11px] text-slate-500 px-1">Use this if your issue is not listed above.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Complaint Details Section -->
+            <section class="flex flex-col gap-16px" aria-labelledby="details-heading">
+                
+                <div class="flex flex-col gap-8px">
+                    <div class="flex justify-between items-end">
+                        <h2 id="details-heading" class="text-xs font-semibold text-slate-400 uppercase tracking-widest">2. Complaint Details</h2>
+                        <span id="severityBadge" class="text-[11px] text-brand-accent font-medium bg-brand-accent/10 px-2 py-0.5 rounded transition-colors">High Severity</span>
+                    </div>
+                    
+                    <!-- Severity Slider -->
+                    <div class="bg-slate-800/30 border border-brand-border rounded-xl p-16px mt-8px">
+                        <div class="flex justify-between items-center mb-16px">
+                            <label for="severitySlider" class="text-sm font-medium">Severity Level</label>
+                            <span class="text-xs text-slate-400">Helps prioritize urgent cases</span>
+                        </div>
+                        <input type="range" min="1" max="4" value="3" aria-label="Severity Level" class="w-full" id="severitySlider">
+                        <div class="flex justify-between text-[11px] font-medium text-slate-400 mt-16px px-1" aria-hidden="true">
+                            <span>Low</span>
+                            <span>Medium</span>
+                            <span class="text-brand-accent" id="sev-3">High</span>
+                            <span id="sev-4">Critical</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Complaint Title -->
+                <div class="flex flex-col gap-8px mt-8px">
+                    <label for="complaintTitle" class="text-sm font-medium text-slate-300">Complaint Title</label>
+                    <input type="text" id="complaintTitle" placeholder="e.g., My employer has not paid wages for 3 months" class="w-full bg-slate-800/50 border border-brand-border rounded-xl px-16px min-h-[48px] text-sm focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors text-white placeholder:text-slate-500">
+                </div>
+
+                <!-- Voice Note & Text Description -->
+                <div class="flex flex-col gap-8px mt-8px">
+                    <div class="flex justify-between items-center">
+                        <label for="complaintText" class="text-sm font-medium text-slate-300">Detailed Description</label>
+                        <button type="button" id="voiceNoteBtn" class="flex items-center gap-1 text-xs font-medium text-brand-accent hover:text-brand-accentHover bg-brand-accent/10 hover:bg-brand-accent/20 px-3 py-2 rounded-full transition-colors min-h-[32px]">
+                            <span class="material-symbols-outlined text-[16px]">mic</span> <span id="voiceBtnText">Record Voice Note</span>
+                        </button>
+                    </div>
+
+                    <!-- Voice Note Recording UI -->
+                    <div id="voiceNoteUI" class="hidden flex-col gap-8px">
+                        <!-- Recording State -->
+                        <div id="recordingState" class="bg-slate-800/80 border border-brand-accent/30 rounded-xl p-16px flex items-center justify-between shadow-lg shadow-brand-accent/5">
+                            <div class="flex items-center gap-16px">
+                                <div id="micPulse" class="w-10 h-10 rounded-full bg-brand-accent/20 flex items-center justify-center text-brand-accent animate-pulse">
+                                    <span class="material-symbols-outlined fill">mic</span>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span id="recordingStatusText" class="text-sm font-medium text-white">Recording Audio...</span>
+                                    <span class="text-xs text-brand-accent font-mono" id="recordingTimer">00:00</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-8px">
+                                <button type="button" id="pauseVoiceBtn" aria-label="Pause Recording" class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center text-white hover:bg-slate-600 transition-colors">
+                                    <span class="material-symbols-outlined text-[20px]" id="pauseIcon">pause</span>
+                                </button>
+                                <button type="button" id="stopVoiceBtn" aria-label="Stop Recording" class="w-10 h-10 rounded-full bg-brand-accent flex items-center justify-center text-white hover:bg-brand-accentHover transition-colors shadow-lg shadow-brand-accent/20">
+                                    <span class="material-symbols-outlined text-[20px]">stop</span>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Playback State -->
+                        <div id="playbackState" class="hidden bg-slate-800 border border-brand-border rounded-xl p-16px flex items-center justify-between">
+                            <audio id="audioPlayback" controls class="h-8 max-w-[200px] sm:max-w-xs outline-none rounded"></audio>
+                            <button type="button" id="deleteVoiceBtn" class="text-slate-400 hover:text-brand-accent p-2 rounded-full transition-colors" title="Delete Recording" aria-label="Delete Recording">
+                                <span class="material-symbols-outlined">delete</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Textarea -->
+                    <div class="relative bg-slate-800/50 border border-brand-border rounded-xl focus-within:border-brand-accent focus-within:ring-1 focus-within:ring-brand-accent transition-all">
+                        <textarea id="complaintText" class="w-full bg-transparent border-none text-white text-sm focus:ring-0 resize-none p-16px pb-48px min-h-[140px] leading-relaxed" placeholder="Describe what happened in your own words.&#10;&#10;You can type in English, Hindi, Tamil, or Bengali..." oninput="this.style.height = '';this.style.height = this.scrollHeight + 'px'"></textarea>
+                        
+                        <div class="absolute bottom-16px left-16px flex gap-8px">
+                            <button type="button" id="toolbarAttachBtn" class="text-slate-400 hover:text-white transition-colors p-1" title="Attach File" aria-label="Attach File">
+                                <span class="material-symbols-outlined text-[20px]">attach_file</span>
+                            </button>
+                            <button type="button" id="toolbarListBtn" class="text-slate-400 hover:text-white transition-colors p-1" title="Insert Bullet Point" aria-label="Insert Bullet Point">
+                                <span class="material-symbols-outlined text-[20px]">format_list_bulleted</span>
+                            </button>
+                            <button type="button" id="toolbarDictateBtn" class="text-slate-400 hover:text-white transition-colors p-1" title="Speech to Text" aria-label="Speech to Text">
+                                <span class="material-symbols-outlined text-[20px]">speech_to_text</span>
+                            </button>
+                        </div>
+                        <div class="absolute bottom-16px right-16px text-slate-500 flex items-center gap-1 pointer-events-none">
+                            <span class="material-symbols-outlined text-[16px]">translate</span>
+                            <span class="text-xs font-medium uppercase hidden sm:inline">Multilingual</span>
+                        </div>
+                    </div>
+                    <!-- Transcription Badge Container -->
+                    <div id="transcriptionBadgeContainer" class="hidden mt-1 flex items-center gap-2">
+                        <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-semibold px-2 py-1 rounded-md flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[14px]">auto_awesome</span> Transcribed in Hindi
+                        </span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Company Details Section -->
+            <section class="flex flex-col gap-16px" aria-labelledby="company-heading">
+                <h2 id="company-heading" class="text-xs font-semibold text-slate-400 uppercase tracking-widest">3. Employer / Company Details</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16px">
+                    <div class="flex flex-col gap-8px">
+                        <label for="companyNameInput" id="companyNameLabel" class="text-sm font-medium text-slate-300">Company Name</label>
+                        <input type="text" id="companyNameInput" class="w-full bg-slate-800 border border-brand-border rounded-xl px-16px py-12px text-white placeholder-slate-500 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors" placeholder="e.g., ABC Textiles Ltd." autocomplete="organization">
+                    </div>
+                    <div class="flex flex-col gap-8px">
+                        <label for="companyAddressInput" id="companyAddressLabel" class="text-sm font-medium text-slate-300">Company Address</label>
+                        <input type="text" id="companyAddressInput" class="w-full bg-slate-800 border border-brand-border rounded-xl px-16px py-12px text-white placeholder-slate-500 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors" placeholder="e.g., Plot 42, Industrial Area">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Location Section -->
+            <section class="flex flex-col gap-16px" aria-labelledby="location-heading">
+                <h2 id="location-heading" class="text-xs font-semibold text-slate-400 uppercase tracking-widest">4. Location</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16px">
+                    <div class="flex flex-col gap-8px relative">
+                        <label for="stateInput" class="text-sm font-medium text-slate-300">State / UT</label>
+                        <select id="stateInput" class="w-full bg-slate-800/50 border border-brand-border rounded-xl px-16px min-h-[48px] text-sm focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors text-white appearance-none cursor-pointer">
+                            <option value="" disabled selected>Select State</option>
+                            <!-- Populated via JS -->
+                        </select>
+                        <span class="material-symbols-outlined absolute right-16px top-[38px] text-slate-400 pointer-events-none">expand_more</span>
+                    </div>
+                    
+                    <div class="flex flex-col gap-8px relative" id="districtContainer">
+                        <label for="districtInput" id="districtLabel" class="text-sm font-medium text-slate-300">City / District</label>
+                        <select id="districtInput" disabled class="w-full bg-slate-800/50 border border-brand-border rounded-xl px-16px min-h-[48px] text-sm focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors text-white appearance-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                            <option value="" disabled selected>Select State first</option>
+                        </select>
+                        <span id="districtIcon" class="material-symbols-outlined absolute right-16px top-[38px] text-slate-400 pointer-events-none">expand_more</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16px">
+                    <div class="flex flex-col gap-8px">
+                        <label for="pincodeInput" class="text-sm font-medium text-slate-300 flex justify-between">
+                            Pincode <span class="text-xs text-slate-500 font-normal">(Optional)</span>
+                        </label>
+                        <input type="text" id="pincodeInput" pattern="\d{6}" maxlength="6" inputmode="numeric" placeholder="e.g. 560001" class="w-full bg-slate-800/50 border border-brand-border rounded-xl px-16px min-h-[48px] text-sm focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors text-white placeholder:text-slate-500">
+                    </div>
+                </div>
+
+                <button type="button" id="gpsDetectBtn" class="flex items-center gap-8px text-sm text-slate-400 hover:text-white w-fit py-8px rounded-lg transition-colors focus-visible:ring-2 focus-visible:ring-brand-accent outline-none min-h-[44px]">
+                    <span class="material-symbols-outlined text-[18px]">my_location</span> Auto-detect using GPS
+                </button>
+            </section>
+
+            <!-- 5. Evidence Section -->
+            <section class="flex flex-col gap-16px" aria-labelledby="evidence-heading">
+                <div class="flex justify-between items-end">
+                    <h2 id="evidence-heading" class="text-xs font-semibold text-slate-400 uppercase tracking-widest">5. Evidence (Optional)</h2>
+                </div>
+                
+                <div class="flex flex-col gap-2">
+                    <label id="dropZone" for="evidenceUpload" class="w-full border-2 border-dashed border-brand-border rounded-2xl p-24px flex flex-col items-center justify-center text-center hover:bg-slate-800/30 hover:border-slate-500 transition-colors group focus-within:ring-2 focus-within:ring-brand-accent cursor-pointer relative overflow-hidden">
+                        <div class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center mb-16px group-hover:scale-110 group-hover:bg-slate-700 transition-all pointer-events-none">
+                            <span class="material-symbols-outlined text-slate-300 group-hover:text-white">cloud_upload</span>
+                        </div>
+                        <span class="text-sm font-medium text-white mb-1 pointer-events-none">Drag & drop or tap to upload</span>
+                        <span class="text-xs text-slate-500 pointer-events-none">JPG, PNG, WEBP, PDF, DOCX, MP3 (Max 10MB)</span>
+                        <input type="file" id="evidenceUpload" multiple accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,.mp3,.wav,.m4a" class="sr-only">
+                    </label>
+
+                    <div class="flex items-center gap-1 text-[11px] text-slate-400 justify-center mt-1">
+                        <span class="material-symbols-outlined text-[14px]">lock</span>
+                        Your uploaded files remain encrypted and private.
+                    </div>
+
+                    <!-- Upload Previews -->
+                    <div id="filePreviewContainer" class="flex flex-col gap-8px mt-8px empty:hidden"></div>
+                </div>
+            </section>
+
+            <!-- Privacy / Trust Reassurance -->
+            <section class="bg-emerald-500/5 border border-emerald-500/10 rounded-2xl p-16px flex flex-col gap-12px mt-8px">
+                <div class="flex items-center gap-8px text-emerald-400 font-medium text-sm">
+                    <span class="material-symbols-outlined">verified_user</span>
+                    Privacy Protected
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Your personal information is protected and never shared publicly. This platform uses <strong class="text-slate-300">End-to-End Encryption</strong> for file storage and allows for <strong class="text-slate-300">Anonymous Reporting</strong> to ensure your identity remains safe.
+                </p>
+            </section>
+
+            <!-- Track Status Divider -->
+            <div class="border-t border-brand-border pt-32px pb-16px flex flex-col items-center text-center">
+                <span class="text-sm text-slate-400">Already filed a complaint?</span>
+                <button type="button" id="openTrackModalBtn" class="text-sm font-semibold text-brand-accent hover:text-brand-accentHover inline-flex items-center gap-1 mt-8px transition-colors p-2 rounded-lg focus-visible:ring-2 focus-visible:ring-brand-accent outline-none">
+                    Track Complaint Status <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                </button>
+            </div>
+
+        </main>
+
+        <!-- Sticky Footer -->
+        <footer class="bg-brand-card/95 backdrop-blur-xl border-t border-brand-border p-16px md:p-24px shrink-0 flex flex-col gap-16px z-20">
+            <div class="flex items-center justify-between px-8px">
+                <div id="draftStatus" class="flex items-center gap-1 text-xs text-slate-400 font-medium transition-opacity duration-300 opacity-0" aria-live="polite">
+                    <span class="material-symbols-outlined text-[14px] text-emerald-400">cloud_done</span> Draft auto-saved
+                </div>
+                <div class="flex items-center gap-1 text-xs text-amber-500 font-medium">
+                    <span class="material-symbols-outlined text-[14px]">warning</span> Unsent
+                </div>
+            </div>
+            <button id="submitBtn" class="w-full bg-brand-accent hover:bg-brand-accentHover text-white font-semibold py-16px rounded-xl text-base flex items-center justify-center gap-8px transition-all shadow-lg shadow-brand-accent/20 active:scale-[0.98] min-h-[56px] focus-visible:ring-4 focus-visible:ring-brand-accent/50 outline-none disabled:opacity-50 disabled:cursor-not-allowed">
+                Submit Securely
+                <span class="material-symbols-outlined text-[20px]">lock</span>
+            </button>
+        </footer>
+    </div>
+
+    <!-- Tracking Modal -->
+    <div id="trackModal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4" aria-modal="true" role="dialog" aria-labelledby="modalTitle">
+        <!-- Backdrop -->
+        <div id="trackModalBackdrop" class="absolute inset-0 bg-brand-navy/80 backdrop-blur-sm transition-opacity opacity-0"></div>
+        
+        <!-- Modal Content -->
+        <div id="trackModalContent" class="bg-brand-card w-full sm:w-[500px] sm:rounded-2xl rounded-t-2xl border border-brand-border shadow-2xl relative z-10 transform transition-transform translate-y-full sm:translate-y-10 opacity-0 max-h-[90vh] flex flex-col">
+            <div class="p-16px sm:p-24px border-b border-brand-border flex justify-between items-center shrink-0">
+                <h3 id="modalTitle" class="text-lg font-semibold text-white">Track Complaint</h3>
+                <button type="button" id="closeTrackModalBtn" class="text-slate-400 hover:text-white p-2 rounded-full hover:bg-slate-800 transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            
+            <div class="p-16px sm:p-24px overflow-y-auto flex-1 flex flex-col gap-16px">
+                <p class="text-sm text-slate-400">Enter your Complaint ID to view the current status securely.</p>
+                
+                <div class="flex flex-col gap-8px">
+                    <label for="trackIdInput" class="text-sm font-medium text-slate-300">Complaint ID</label>
+                    <input type="text" id="trackIdInput" placeholder="e.g. TG-2026-XYZ" class="w-full bg-slate-800/50 border border-brand-border rounded-xl px-16px min-h-[48px] text-sm focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors text-white uppercase">
+                </div>
+                
+                <div class="flex flex-col gap-8px">
+                    <label for="trackPhoneInput" class="text-sm font-medium text-slate-300">Registered Mobile / OTP</label>
+                    <input type="text" id="trackPhoneInput" placeholder="Enter number for verification" class="w-full bg-slate-800/50 border border-brand-border rounded-xl px-16px min-h-[48px] text-sm focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors text-white">
+                </div>
+
+                <button type="button" id="verifyTrackBtn" class="w-full bg-brand-accent hover:bg-brand-accentHover text-white font-semibold py-12px rounded-xl text-sm transition-colors border border-brand-border mt-8px" onclick="window.location.href='/status'">
+                    Verify & View Status
+                </button>
+                        </div>
+                        <div class="flex flex-col pt-2">
+                            <span class="text-sm font-semibold text-white">Under Review</span>
+                            <span class="text-xs text-slate-500">11 May, 2026 • 11:45 AM</span>
+                            <p class="text-xs text-slate-400 mt-2 bg-slate-800/50 p-2 rounded border border-brand-border">Assigned to official for verification.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-16px relative z-10 py-4 opacity-50">
+                        <div class="w-10 h-10 rounded-full bg-slate-800 text-slate-500 flex items-center justify-center shrink-0 border border-brand-border">
+                            <span class="material-symbols-outlined text-[20px]">gavel</span>
+                        </div>
+                        <div class="flex flex-col pt-2">
+                            <span class="text-sm font-semibold text-slate-300">Action Taken</span>
+                            <span class="text-xs text-slate-500">Pending</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Scripts -->
+    <script>
+        const NGO_DATA = {
+  "ngo_directory": {
+    "wage_theft": {
+      "Delhi": {"name": "AITUC Delhi", "email": "contact@aituc.in", "phone": "011-23747767", "address": "24, Canning Lane, New Delhi - 110001"},
+      "Mumbai": {"name": "CITU Maharashtra", "email": "citu.maharashtra@gmail.com", "phone": "022-24137890", "address": "Shramik Bhavan, Parel, Mumbai - 400012"},
+      "Surat": {"name": "Sramik Sangathana", "email": "sramiksangathana@gmail.com", "phone": "0261-2412345", "address": "Ring Road, Surat - 395002"},
+      "Ludhiana": {"name": "Punjab Labour Union", "email": "plu.ludhiana@gmail.com", "phone": "0161-2401234", "address": "GT Road, Ludhiana - 141001"},
+      "Ahmedabad": {"name": "Gujarat Mazdoor Sabha", "email": "gms.ahmedabad@gmail.com", "phone": "079-25506789", "address": "Bhadra, Ahmedabad - 380001"},
+      "Moradabad": {"name": "Jan Sahas Foundation", "email": "jansahas@jansahas.org", "phone": "0591-2412233", "address": "Civil Lines, Moradabad - 244001"},
+      "Tirupur": {"name": "Garment Labour Union", "email": "glu.tirupur@gmail.com", "phone": "0421-2234567", "address": "Tirupur - 641601"},
+      "Kanpur": {"name": "Mazdoor Sahayata Kendra", "email": "msk.kanpur@gmail.com", "phone": "0512-2301234", "address": "Gwaltoli, Kanpur - 208001"},
+      "Jaipur": {"name": "Rajasthan Shramik Sangh", "email": "rss.jaipur@gmail.com", "phone": "0141-2701234", "address": "Sindhi Camp, Jaipur - 302001"},
+      "Hyderabad": {"name": "Telangana Labour Federation", "email": "tlf.hyd@gmail.com", "phone": "040-23201234", "address": "Abids, Hyderabad - 500001"}
+    },
+    "child_labour": {
+      "Delhi": {"name": "CRY India - Delhi", "email": "delhi@cry.org", "phone": "011-41687000", "address": "Y-20 Hauz Khas, New Delhi - 110016"},
+      "Mumbai": {"name": "CRY India - Mumbai", "email": "mumbai@cry.org", "phone": "022-23887801", "address": "189 Anand Estate, Mumbai - 400011"},
+      "Moradabad": {"name": "Bachpan Bachao Andolan", "email": "bba@bba.org.in", "phone": "011-45544400", "address": "Kailash Colony, New Delhi - 110048"},
+      "Jaipur": {"name": "Child Rights Rajasthan", "email": "crr.jaipur@gmail.com", "phone": "0141-2201234", "address": "MI Road, Jaipur - 302001"},
+      "Ahmedabad": {"name": "PRATHAM Gujarat", "email": "gujarat@pratham.org", "phone": "079-26762200", "address": "Navrangpura, Ahmedabad - 380009"},
+      "Chennai": {"name": "CRY India - Tamil Nadu", "email": "tamilnadu@cry.org", "phone": "044-28361801", "address": "Teynampet, Chennai - 600018"},
+      "Kolkata": {"name": "Sanlaap", "email": "sanlaap@sanlaap.org", "phone": "033-24556789", "address": "Salt Lake, Kolkata - 700064"},
+      "Hyderabad": {"name": "MV Foundation", "email": "info@mvfindia.org", "phone": "040-27667234", "address": "Secunderabad - 500003"},
+      "Lucknow": {"name": "Bal Adhikar Manch UP", "email": "bam.up@gmail.com", "phone": "0522-2301234", "address": "Hazratganj, Lucknow - 226001"},
+      "Surat": {"name": "Child Line Surat - 1098", "email": "surat@childlineindia.org.in", "phone": "1098", "address": "Surat - 395001"}
+    },
+    "safety_hazard": {
+      "Delhi": {"name": "INTUC Delhi", "email": "intuc.delhi@gmail.com", "phone": "011-23363737", "address": "20 Rouse Avenue, New Delhi - 110002"},
+      "Mumbai": {"name": "CITU - Safety Cell Mumbai", "email": "citu.safety.mum@gmail.com", "phone": "022-24930123", "address": "Lalbaug, Mumbai - 400012"},
+      "Surat": {"name": "Textile Workers Safety Union", "email": "twsu.surat@gmail.com", "phone": "0261-2345678", "address": "Udhna, Surat - 394210"},
+      "Ludhiana": {"name": "Punjab Safety Workers Forum", "email": "pswf@gmail.com", "phone": "0161-2500123", "address": "Focal Point, Ludhiana - 141010"},
+      "Ahmedabad": {"name": "Occupational Health Gujarat", "email": "ohg@gmail.com", "phone": "079-26306789", "address": "Naroda, Ahmedabad - 382330"},
+      "Kanpur": {"name": "UP Factory Workers Union", "email": "ufwu.kanpur@gmail.com", "phone": "0512-2401234", "address": "Panki, Kanpur - 208020"},
+      "Chennai": {"name": "CITU Tamil Nadu", "email": "citu.tn@gmail.com", "phone": "044-25361234", "address": "Park Town, Chennai - 600003"},
+      "Hyderabad": {"name": "Telangana Safety Workers", "email": "tsw.hyd@gmail.com", "phone": "040-27801234", "address": "Uppal, Hyderabad - 500039"},
+      "Jamshedpur": {"name": "Steel Workers Safety Union", "email": "swsu.jsr@gmail.com", "phone": "0657-2301234", "address": "Bistupur, Jamshedpur - 831001"},
+      "Rajkot": {"name": "Gujarat Industrial Safety Forum", "email": "gisf.rajkot@gmail.com", "phone": "0281-2470123", "address": "150 Ft Ring Road, Rajkot - 360005"}
+    },
+    "verbal_abuse": {
+      "Delhi": {"name": "AITUC Delhi - Grievance Cell", "email": "grievance.aituc@gmail.com", "phone": "011-23747767", "address": "24, Canning Lane, New Delhi - 110001"},
+      "Mumbai": {"name": "Garment Workers Union Mumbai", "email": "gwu.mumbai@gmail.com", "phone": "022-24150123", "address": "Dharavi, Mumbai - 400017"},
+      "Tirupur": {"name": "Garment Labour Union", "email": "glu.tirupur@gmail.com", "phone": "0421-2234567", "address": "Tirupur - 641601"},
+      "Ludhiana": {"name": "Hosiery Workers Federation", "email": "hwf.ludhiana@gmail.com", "phone": "0161-2600123", "address": "Basti Jodhewal, Ludhiana - 141007"},
+      "Ahmedabad": {"name": "Anagha Foundation", "email": "anagha.ahm@gmail.com", "phone": "079-27560123", "address": "Paldi, Ahmedabad - 380007"},
+      "Chennai": {"name": "Tamil Nadu Labour Welfare", "email": "tnlw@gmail.com", "phone": "044-28501234", "address": "Anna Salai, Chennai - 600002"},
+      "Kolkata": {"name": "Paschim Banga Shramik Sena", "email": "pbss.kol@gmail.com", "phone": "033-22820123", "address": "Shyambazar, Kolkata - 700004"},
+      "Hyderabad": {"name": "Telangana Workers Rights", "email": "twr.hyd@gmail.com", "phone": "040-23401234", "address": "Himayatnagar, Hyderabad - 500029"},
+      "Jaipur": {"name": "Mazdoor Kisan Shakti Sangathan", "email": "mkss@mkss.org", "phone": "0141-2201234", "address": "Bhim, Rajsamand - 305901"},
+      "Surat": {"name": "Surat Labour Welfare Trust", "email": "slwt.surat@gmail.com", "phone": "0261-2670123", "address": "Adajan, Surat - 395009"}
+    },
+    "wrongful_dismissal": {
+      "Delhi": {"name": "AITUC Delhi", "email": "contact@aituc.in", "phone": "011-23747767", "address": "24, Canning Lane, New Delhi - 110001"},
+      "Mumbai": {"name": "INTUC Maharashtra", "email": "intuc.mah@gmail.com", "phone": "022-23770123", "address": "Nariman Point, Mumbai - 400021"},
+      "Ahmedabad": {"name": "Gujarat Mazdoor Sabha", "email": "gms.ahmedabad@gmail.com", "phone": "079-25506789", "address": "Bhadra, Ahmedabad - 380001"},
+      "Chennai": {"name": "CITU Tamil Nadu", "email": "citu.tn@gmail.com", "phone": "044-25361234", "address": "Park Town, Chennai - 600003"},
+      "Hyderabad": {"name": "Telangana Labour Federation", "email": "tlf.hyd@gmail.com", "phone": "040-23201234", "address": "Abids, Hyderabad - 500001"},
+      "Kolkata": {"name": "INTTUC West Bengal", "email": "inttuc.wb@gmail.com", "phone": "033-22890123", "address": "AJC Bose Road, Kolkata - 700016"},
+      "Jaipur": {"name": "Rajasthan Shramik Sangh", "email": "rss.jaipur@gmail.com", "phone": "0141-2701234", "address": "Sindhi Camp, Jaipur - 302001"},
+      "Lucknow": {"name": "UP Shramik Morcha", "email": "upsm.lko@gmail.com", "phone": "0522-2401234", "address": "Hazratganj, Lucknow - 226001"},
+      "Kanpur": {"name": "Mazdoor Sahayata Kendra", "email": "msk.kanpur@gmail.com", "phone": "0512-2301234", "address": "Gwaltoli, Kanpur - 208001"},
+      "Bangalore": {"name": "Karnataka Labour Welfare", "email": "klw.bang@gmail.com", "phone": "080-22200123", "address": "MG Road, Bangalore - 560001"}
+    }
+  },
+  "labour_department": {
+    "Delhi": {
+      "office": "Delhi Labour Department",
+      "address": "5 Shyama Prasad Mukherji Marg, New Delhi - 110002",
+      "phone": "011-23392896",
+      "email": "labour.delhi@nic.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=DL",
+      "portal": "https://labourcis.nic.in",
+      "helpline": "1800-11-0001",
+      "acts": ["Minimum Wages Act 1948", "Payment of Wages Act 1936", "Delhi Shops Act 1954"]
+    },
+    "Maharashtra": {
+      "office": "Maharashtra Labour Department",
+      "address": "Mantralaya, Mumbai - 400032",
+      "phone": "022-22794811",
+      "email": "commissionerlabour@maharashtra.gov.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=MH",
+      "portal": "https://mahakamgar.maharashtra.gov.in",
+      "helpline": "1800-22-6011",
+      "acts": ["Maharashtra Labour Welfare Act 1953", "Payment of Wages Act 1936", "Factories Act 1948"]
+    },
+    "Gujarat": {
+      "office": "Gujarat Labour & Employment Department",
+      "address": "Block 5, Sachivalaya, Gandhinagar - 382010",
+      "phone": "079-23250888",
+      "email": "commlab@gujarat.gov.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=GJ",
+      "portal": "https://labour.gujarat.gov.in",
+      "helpline": "1800-233-1111",
+      "acts": ["Gujarat Labour Welfare Act 1953", "Minimum Wages Act 1948", "Factories Act 1948"]
+    },
+    "Uttar Pradesh": {
+      "office": "UP Labour Department",
+      "address": "2 Vipin Khand, Gomti Nagar, Lucknow - 226010",
+      "phone": "0522-2308697",
+      "email": "secy_labour@up.nic.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=UP",
+      "portal": "https://uplabour.gov.in",
+      "helpline": "1800-180-5412",
+      "acts": ["UP Labour Laws Amendment Act", "Payment of Wages Act 1936", "Child Labour Act 1986"]
+    },
+    "Punjab": {
+      "office": "Punjab Labour Department",
+      "address": "Labour Bhawan, Plot No. 5, Sector 68, SAS Nagar - 160062",
+      "phone": "0172-2214541",
+      "email": "labour@punjab.gov.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=PB",
+      "portal": "https://pblabour.gov.in",
+      "helpline": "1800-180-2120",
+      "acts": ["Punjab Labour Welfare Act 1965", "Factories Act 1948", "Minimum Wages Act 1948"]
+    },
+    "Tamil Nadu": {
+      "office": "Tamil Nadu Labour Department",
+      "address": "DMS Complex, Chennai - 600006",
+      "phone": "044-28524869",
+      "email": "labour@tn.gov.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=TN",
+      "portal": "https://labour.tn.gov.in",
+      "helpline": "1800-425-1073",
+      "acts": ["Tamil Nadu Labour Welfare Act 1994", "Minimum Wages Act 1948", "Factories Act 1948"]
+    },
+    "Rajasthan": {
+      "office": "Rajasthan Labour Department",
+      "address": "Shram Bhawan, Tilak Marg, Jaipur - 302005",
+      "phone": "0141-2222695",
+      "email": "labour@rajasthan.gov.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=RJ",
+      "portal": "https://labour.rajasthan.gov.in",
+      "helpline": "1800-180-6127",
+      "acts": ["Rajasthan Labour Welfare Act 1987", "Payment of Wages Act 1936", "Minimum Wages Act 1948"]
+    },
+    "West Bengal": {
+      "office": "West Bengal Labour Department",
+      "address": "New Secretariat Building, Kolkata - 700001",
+      "phone": "033-22143526",
+      "email": "labour-wb@nic.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=WB",
+      "portal": "https://wblabour.gov.in",
+      "helpline": "1800-345-3290",
+      "acts": ["West Bengal Labour Act 1980", "Factories Act 1948", "Minimum Wages Act 1948"]
+    },
+    "Karnataka": {
+      "office": "Karnataka Labour Department",
+      "address": "Labour Bhawan, Sheshadri Road, Bangalore - 560001",
+      "phone": "080-22353807",
+      "email": "comm_labour@karnataka.gov.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=KA",
+      "portal": "https://labour.karnataka.gov.in",
+      "helpline": "1800-425-1950",
+      "acts": ["Karnataka Labour Welfare Act 1965", "Factories Act 1948", "Minimum Wages Act 1948"]
+    },
+    "Telangana": {
+      "office": "Telangana Labour Department",
+      "address": "Labour Department, Hyderabad - 500004",
+      "phone": "040-23450985",
+      "email": "commissionerlabour@telangana.gov.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=TS",
+      "portal": "https://labour.telangana.gov.in",
+      "helpline": "1800-599-1234",
+      "acts": ["Telangana Labour Welfare Act", "Factories Act 1948", "Minimum Wages Act 1948"]
+    },
+    "Jharkhand": {
+      "office": "Jharkhand Labour Department",
+      "address": "Project Building, Dhurwa, Ranchi - 834004",
+      "phone": "0651-2400757",
+      "email": "labour-jhr@nic.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=JH",
+      "portal": "https://shramadhan.jharkhand.gov.in",
+      "helpline": "1800-345-6527",
+      "acts": ["Factories Act 1948", "Mines Act 1952", "Payment of Wages Act 1936"]
+    },
+    "Haryana": {
+      "office": "Haryana Labour Department",
+      "address": "Bays 29-30, Sector 17, Chandigarh - 160017",
+      "phone": "0172-2701373",
+      "email": "labour@hry.nic.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=HR",
+      "portal": "https://hrylabour.gov.in",
+      "helpline": "1800-180-4818",
+      "acts": ["Haryana Labour Welfare Act 1971", "Factories Act 1948", "Minimum Wages Act 1948"]
+    }
+  },
+  "fallback_ngo": {
+    "name": "National Labour Helpline",
+    "email": "labour.helpline@gov.in",
+    "phone": "1800-11-0001 (or 166)",
+    "note": "Central government helpline — available for all states"
+  },
+  "routing_logic": {
+    "note": "Match: violation_type → city first, then state capital, then fallback_ngo",
+    "priority": ["exact_city_match", "state_capital_match", "fallback_ngo"],
+    "violation_to_law": {
+      "wage_theft":        "Payment of Wages Act 1936, Section 15 — Authority to hear claims",
+      "child_labour":      "Child Labour (Prohibition & Regulation) Act 1986, Section 3",
+      "safety_hazard":     "Factories Act 1948, Section 7A — Occupational safety duties",
+      "verbal_abuse":      "IPC Section 504 — Intentional insult, workplace harassment",
+      "wrongful_dismissal":"Industrial Disputes Act 1947, Section 25F — Retrenchment rules"
+    }
+  }
+};
+
+        function findNGO(violationType, city, state) {
+            const typeMap = {
+                "Wage Theft": "wage_theft",
+                "Child Labour": "child_labour",
+                "Safety Hazard": "safety_hazard",
+                "Verbal Abuse": "verbal_abuse"
+            };
+            const vType = typeMap[violationType] || violationType.toLowerCase().replace(/ /g, "_");
+            const byViolation = NGO_DATA.ngo_directory[vType];
+            
+            if (byViolation && byViolation[city]) {
+                return byViolation[city];
+            }
+            
+            const STATE_CAPITALS = {
+                "Uttar Pradesh": "Lucknow",
+                "Maharashtra":   "Mumbai", 
+                "Gujarat":       "Ahmedabad",
+                "Punjab":        "Ludhiana",
+                "Tamil Nadu":    "Chennai",
+                "Rajasthan":     "Jaipur",
+                "West Bengal":   "Kolkata",
+                "Karnataka":     "Bangalore",
+                "Telangana":     "Hyderabad",
+                "Delhi":         "Delhi"
+            };
+            const capital = STATE_CAPITALS[state];
+            if (capital && byViolation && byViolation[capital]) {
+                return byViolation[capital];
+            }
+            
+            return NGO_DATA.fallback_ngo;
+        }
+
+        function findLabourDept(state) {
+            return NGO_DATA.labour_department[state] || {
+                office: "Central Labour Department",
+                phone:  "1800-11-0001",
+                samadhan_url: "https://samadhan.labour.gov.in",
+                helpline: "1800-11-0001 (or 166)"
+            };
+        }
+
+        function getLawReference(violationType) {
+            const typeMap = {
+                "Wage Theft": "wage_theft",
+                "Child Labour": "child_labour",
+                "Safety Hazard": "safety_hazard",
+                "Verbal Abuse": "verbal_abuse",
+                "Wrongful Dismissal": "wrongful_dismissal"
+            };
+            const vType = typeMap[violationType] || violationType.toLowerCase().replace(/ /g, "_");
+            return NGO_DATA.routing_logic.violation_to_law[vType] || "Labour Laws of India";
+        }
+
+        // Data Configuration
+        const i18n = {
+            "type-heading": { EN: "1. Complaint Type", HI: "1. शिकायत का प्रकार", BN: "1. অভিযোগের ধরন", TA: "1. புகாரின் வகை" },
+            "type-subtext": { EN: "Swipe to select the primary issue you are facing.", HI: "आपके सामने आने वाली मुख्य समस्या को चुनने के लिए स्वाइप करें।", BN: "আপনি যে মূল সমস্যার সম্মুখীন হচ্ছেন তা নির্বাচন করতে সোয়াইপ করুন।", TA: "நீங்கள் எதிர்கொள்ளும் முக்கிய சிக்கலைத் தேர்ந்தெடுக்க ஸ்வைப் செய்யவும்." },
+            "lbl-wage-theft": { EN: "Wage Theft", HI: "वेतन की चोरी", BN: "মজুরি চুরি", TA: "ஊதிய திருட்டு" },
+            "sub-wage-theft": { EN: "Unpaid or delayed wages", HI: "अवैतनिक या विलंबित वेतन", BN: "অবৈতনিক বা বিলম্বিত মজুরি", TA: "செலுத்தப்படாத அல்லது தாமதமான ஊதியம்" },
+            "lbl-child-labour": { EN: "Child Labour", HI: "बाल श्रम", BN: "শিশুশ্রম", TA: "குழந்தை தொழிலாளர்" },
+            "sub-child-labour": { EN: "Underage workers", HI: "कम उम्र के कर्मचारी", BN: "অপ্রাপ্তবয়স্ক কর্মী", TA: "வயது குறைவான தொழிலாளர்கள்" },
+            "lbl-safety": { EN: "Safety Hazard", HI: "सुरक्षा संबंधी खतरा", BN: "নিরাপত্তা ঝুঁকি", TA: "பாதுகாப்பு ஆபத்து" },
+            "sub-safety": { EN: "Dangerous conditions", HI: "खतरनाक स्थितियां", BN: "বিপজ্জনক পরিস্থিতি", TA: "ஆபத்தான நிலைமைகள்" },
+            "lbl-verbal": { EN: "Verbal Abuse", HI: "मौखिक दुर्व्यवहार", BN: "মৌখিক গালাগালি", TA: "வாய்மொழி துஷ்பிரயோகம்" },
+            "sub-verbal": { EN: "Harassment or threats", HI: "उत्पीड़न या धमकियां", BN: "হয়রানি বা হুমকি", TA: "துன்புறுத்தல் அல்லது அச்சுறுத்தல்கள்" },
+            "lbl-custom": { EN: "+ Custom", HI: "+ कस्टम", BN: "+ কাস্টম", TA: "+ தனிப்பயன்" },
+            "sub-custom": { EN: "Other issues", HI: "अन्य समस्याएं", BN: "অন্যান্য সমস্যা", TA: "பிற பிரச்சினைகள்" },
+            "custom-placeholder": { EN: "Enter your complaint category (e.g., Forced overtime)", HI: "अपनी शिकायत की श्रेणी दर्ज करें", BN: "আপনার অভিযোগের বিভাগ লিখুন", TA: "உங்கள் புகார் வகையை உள்ளிடவும்" },
+            "custom-help": { EN: "Use this if your issue is not listed above.", HI: "यदि आपकी समस्या ऊपर सूचीबद्ध नहीं है तो इसका उपयोग करें।", BN: "আপনার সমস্যা উপরে তালিকাভুক্ত না থাকলে এটি ব্যবহার করুন।", TA: "உங்கள் பிரச்சனை மேலே பட்டியலிடப்படவில்லை என்றால் இதைப் பயன்படுத்தவும்." },
+            "details-heading": { EN: "2. Complaint Details", HI: "2. शिकायत का विवरण", BN: "2. অভিযোগের বিবরণ", TA: "2. புகார் விவரங்கள்" },
+            "lbl-severity": { EN: "Severity Level", HI: "गंभीरता का स्तर", BN: "তীব্রতার স্তর", TA: "தீவிர நிலை" },
+            "sub-severity": { EN: "Helps prioritize urgent cases", HI: "जरूरी मामलों को प्राथमिकता देने में मदद करता है", BN: "জরুরী ক্ষেত্রে অগ্রাধিকার দিতে সাহায্য করে", TA: "அவசர வழக்குகளுக்கு முன்னுரிமை அளிக்க உதவுகிறது" },
+            "sev-low": { EN: "Low", HI: "कम", BN: "কম", TA: "குறைந்த" },
+            "sev-medium": { EN: "Medium", HI: "मध्यम", BN: "মাঝারি", TA: "நடுத்தர" },
+            "sev-high": { EN: "High", HI: "उच्च", BN: "উচ্চ", TA: "உயர்" },
+            "sev-critical": { EN: "Critical", HI: "गंभीर", BN: "জটিল", TA: "முக்கியமான" },
+            "lbl-title": { EN: "Complaint Title", HI: "शिकायत का शीर्षक", BN: "অভিযোগের শিরোনাম", TA: "புகார் தலைப்பு" },
+            "placeholder-title": { EN: "e.g., My employer has not paid wages for 3 months", HI: "उदा., मेरे नियोक्ता ने 3 महीने से वेतन नहीं दिया है", BN: "যেমন, আমার নিয়োগকর্তা 3 মাস ধরে মজুরি দেননি", TA: "எ.கா., எனது முதலாளி 3 மாதங்களாக ஊதியம் வழங்கவில்லை" },
+            "lbl-desc": { EN: "Detailed Description", HI: "विस्तृत विवरण", BN: "বিস্তারিত বিবরণ", TA: "விரிவான விளக்கம்" },
+            "placeholder-desc": { EN: "Describe what happened in your own words.\n\nYou can type in English, Hindi, Tamil, or Bengali...", HI: "जो हुआ उसे अपने शब्दों में बताएं।\n\nआप अंग्रेजी, हिंदी, तमिल या बंगाली में टाइप कर सकते हैं...", BN: "আপনার নিজের কথায় কী ঘটেছে তা বর্ণনা করুন।\n\nআপনি ইংরেজি, হিন্দি, তামিল বা বাংলায় টাইপ করতে পারেন...", TA: "நடந்ததை உங்கள் சொந்த வார்த்தைகளில் விவரிக்கவும்.\n\nநீங்கள் ஆங்கிலம், இந்தி, தமிழ் அல்லது வங்காள மொழியில் தட்டச்சு செய்யலாம்..." },
+            "btn-record": { EN: "Record Voice Note", HI: "वॉयस नोट रिकॉर्ड करें", BN: "ভয়েস নোট রেকর্ড করুন", TA: "குரல் குறிப்பை பதிவு செய்யவும்" },
+            "company-heading": { EN: "3. Employer / Company Details", HI: "3. नियोक्ता / कंपनी विवरण", BN: "3. নিয়োগকর্তা / কোম্পানির বিবরণ", TA: "3. முதலாளி / நிறுவனத்தின் விவரங்கள்" },
+            "lbl-company-name": { EN: "Company Name", HI: "कंपनी का नाम", BN: "কোম্পানির নাম", TA: "நிறுவனத்தின் பெயர்" },
+            "placeholder-company-name": { EN: "e.g., ABC Textiles Ltd.", HI: "उदा., एबीसी टेक्सटाइल्स लिमिटेड", BN: "যেমন, এবিসি টেক্সটাইল লিমিটেড", TA: "எ.கா., ஏபிசி டெக்ஸ்டைல்ஸ் லிமிடெட்" },
+            "lbl-company-address": { EN: "Company Address", HI: "कंपनी का पता", BN: "কোম্পানির ঠিকানা", TA: "நிறுவனத்தின் முகவரி" },
+            "placeholder-company-address": { EN: "e.g., Plot 42, Industrial Area", HI: "उदा., प्लॉट 42, औद्योगिक क्षेत्र", BN: "যেমন, প্লট 42, শিল্প এলাকা", TA: "எ.கா., பிளாட் 42, தொழில் பகுதி" },
+            "location-heading": { EN: "4. Location", HI: "4. स्थान", BN: "4. অবস্থান", TA: "4. இடம்" },
+            "lbl-state": { EN: "State / UT", HI: "राज्य / केंद्र शासित प्रदेश", BN: "রাজ্য / কেন্দ্রশাসিত অঞ্চল", TA: "மாநிலம் / யூனியன் பிரதேசம்" },
+            "lbl-district": { EN: "City / District", HI: "शहर / जिला", BN: "শহর / জেলা", TA: "நகரம் / மாவட்டம்" },
+            "lbl-pincode": { EN: "Pincode", HI: "पिन कोड", BN: "পিনকোড", TA: "பின்கோடு" },
+            "opt-pincode": { EN: "(Optional)", HI: "(वैकल्पिक)", BN: "(ঐচ্ছিক)", TA: "(விருப்பத்திற்குரியது)" },
+            "btn-gps": { EN: "Auto-detect using GPS", HI: "जीपीएस का उपयोग करके स्वतः पता लगाएं", BN: "জিপিএস ব্যবহার করে স্বয়ংক্রিয়ভাবে সনাক্ত করুন", TA: "ஜிபிஎஸ் மூலம் தானாக கண்டறியவும்" },
+            "evidence-heading": { EN: "5. Evidence (Optional)", HI: "5. साक्ष्य (वैकल्पिक)", BN: "5. প্রমাণ (ঐচ্ছিক)", TA: "5. சான்று (விருப்பத்திற்குரியது)" },
+            "drop-text": { EN: "Drag & drop or tap to upload", HI: "खींचें और छोड़ें या अपलोड करने के लिए टैप करें", BN: "টেনে আনুন এবং ছেড়ে দিন বা আপলোড করতে আলতো চাপুন", TA: "இழுத்து விடவும் அல்லது பதிவேற்ற தட்டவும்" },
+            "drop-subtext": { EN: "JPG, PNG, WEBP, PDF, DOCX, MP3 (Max 10MB)", HI: "JPG, PNG, WEBP, PDF, DOCX, MP3 (अधिकतम 10MB)", BN: "JPG, PNG, WEBP, PDF, DOCX, MP3 (সর্বোচ্চ 10MB)", TA: "JPG, PNG, WEBP, PDF, DOCX, MP3 (அதிகபட்சம் 10MB)" },
+            "encryption-notice": { EN: "Your uploaded files remain encrypted and private.", HI: "आपकी अपलोड की गई फ़ाइलें एन्क्रिप्टेड और निजी रहती हैं।", BN: "আপনার আপলোড করা ফাইল এনক্রিপ্ট করা এবং ব্যক্তিগত থাকে।", TA: "நீங்கள் பதிவேற்றிய கோப்புகள் குறியாக்கம் செய்யப்பட்டு தனிப்பட்டதாக இருக்கும்." },
+            "privacy-title": { EN: "Privacy Protected", HI: "गोपनीयता सुरक्षित", BN: "গোপনীয়তা সুরক্ষিত", TA: "தனியுரிமை பாதுகாக்கப்படுகிறது" },
+            "privacy-desc": { EN: "Your personal information is protected and never shared publicly. This platform uses End-to-End Encryption for file storage and allows for Anonymous Reporting to ensure your identity remains safe.", HI: "आपकी व्यक्तिगत जानकारी सुरक्षित है और कभी सार्वजनिक रूप से साझा नहीं की जाती है। यह प्लेटफ़ॉर्म एंड-टू-एंड एन्क्रिप्शन का उपयोग करता है।", BN: "আপনার ব্যক্তিগত তথ্য সুরক্ষিত।", TA: "உங்கள் தனிப்பட்ட தகவல் பாதுகாக்கப்படுகிறது." },
+            "track-text": { EN: "Already filed a complaint?", HI: "क्या आपने पहले ही शिकायत दर्ज कर दी है?", BN: "ইতোমধ্যে কি অভিযোগ দায়ের করেছেন?", TA: "ஏற்கனவே புகார் அளித்துள்ளீர்களா?" },
+            "btn-track": { EN: "Track Complaint Status", HI: "शिकायत की स्थिति ट्रैक करें", BN: "অভিযোগের অবস্থা ট্র্যাক করুন", TA: "புகார் நிலையை கண்காணிக்கவும்" },
+            "btn-submit": { EN: "Submit Securely", HI: "सुरक्षित रूप से सबमिट करें", BN: "নিরাপদে জমা দিন", TA: "பாதுகாப்பாக சமர்ப்பிக்கவும்" }
+        };
+
+        const i18nMap = {
+            '#type-heading': 'type-heading',
+            '#type-heading + p': 'type-subtext',
+            '[data-value="Wage Theft"] span.font-medium': 'lbl-wage-theft',
+            '[data-value="Wage Theft"] span.text-\\[11px\\]': 'sub-wage-theft',
+            '[data-value="Child Labour"] span.font-medium': 'lbl-child-labour',
+            '[data-value="Child Labour"] span.text-\\[11px\\]': 'sub-child-labour',
+            '[data-value="Safety Hazard"] span.font-medium': 'lbl-safety',
+            '[data-value="Safety Hazard"] span.text-\\[11px\\]': 'sub-safety',
+            '[data-value="Verbal Abuse"] span.font-medium': 'lbl-verbal',
+            '[data-value="Verbal Abuse"] span.text-\\[11px\\]': 'sub-verbal',
+            '[data-value="Custom"] span.font-medium': 'lbl-custom',
+            '[data-value="Custom"] span.text-\\[11px\\]': 'sub-custom',
+            '#customComplaintInput': ['placeholder', 'custom-placeholder'],
+            '#customTypeContainer span': 'custom-help',
+            '#details-heading': 'details-heading',
+            'label[for="severitySlider"]': 'lbl-severity',
+            'label[for="severitySlider"] + span': 'sub-severity',
+            '#severitySlider + div span:nth-child(1)': 'sev-low',
+            '#severitySlider + div span:nth-child(2)': 'sev-medium',
+            '#severitySlider + div span:nth-child(3)': 'sev-high',
+            '#severitySlider + div span:nth-child(4)': 'sev-critical',
+            'label[for="complaintTitle"]': 'lbl-title',
+            '#complaintTitle': ['placeholder', 'placeholder-title'],
+            'label[for="complaintText"]': 'lbl-desc',
+            '#complaintText': ['placeholder', 'placeholder-desc'],
+            '#voiceBtnText': 'btn-record',
+            '#company-heading': 'company-heading',
+            '#companyNameLabel': 'lbl-company-name',
+            '#companyNameInput': ['placeholder', 'placeholder-company-name'],
+            '#companyAddressLabel': 'lbl-company-address',
+            '#companyAddressInput': ['placeholder', 'placeholder-company-address'],
+            '#location-heading': 'location-heading',
+            'label[for="stateInput"]': 'lbl-state',
+            'label[for="districtInput"]': 'lbl-district',
+            'label[for="pincodeInput"]': ['html', 'lbl-pincode', ' <span class="text-xs text-slate-500 font-normal" data-i18n-sub="opt-pincode">(Optional)</span>'],
+            '#gpsDetectBtn': ['html', '<span class="material-symbols-outlined text-[18px]">my_location</span> ', 'btn-gps'],
+            '#evidence-heading': 'evidence-heading',
+            '#dropZone span.text-sm': 'drop-text',
+            '#dropZone span.text-xs': 'drop-subtext',
+            '#dropZone + div': ['html', '<span class="material-symbols-outlined text-[14px]">lock</span> ', 'encryption-notice'],
+            '.bg-emerald-500\\/5 div.font-medium': ['html', '<span class="material-symbols-outlined text-[16px]">verified_user</span> ', 'privacy-title'],
+            '.bg-emerald-500\\/5 p': 'privacy-desc',
+            '.border-t.border-brand-border span.text-slate-400': 'track-text',
+            '#openTrackModalBtn': ['html', '', 'btn-track', ' <span class="material-symbols-outlined text-[18px]">arrow_forward</span>'],
+            '#submitBtn': ['html', '', 'btn-submit', ' <span class="material-symbols-outlined text-[20px]">lock</span>']
+        };
+
+        function applyLanguage(lang) {
+            const lbl = document.getElementById('currentLangLabel');
+            if (lbl) lbl.innerText = lang;
+            
+            for (let selector in i18nMap) {
+                const mapVal = i18nMap[selector];
+                const el = document.querySelector(selector);
+                if (!el) continue;
+                
+                if (Array.isArray(mapVal)) {
+                    if (mapVal[0] === 'placeholder') {
+                        el.placeholder = i18n[mapVal[1]][lang] || i18n[mapVal[1]]['EN'];
+                    } else if (mapVal[0] === 'html') {
+                        const prefix = mapVal[1] || '';
+                        const text = i18n[mapVal[2]][lang] || i18n[mapVal[2]]['EN'];
+                        const suffix = mapVal[3] || '';
+                        el.innerHTML = prefix + text + suffix;
+
+                        // Handle nested spans
+                        const subSpan = el.querySelector('[data-i18n-sub]');
+                        if (subSpan) {
+                            const subKey = subSpan.getAttribute('data-i18n-sub');
+                            subSpan.innerText = i18n[subKey][lang] || i18n[subKey]['EN'];
+                        }
+                    }
+                } else {
+                    el.innerText = i18n[mapVal][lang] || i18n[mapVal]['EN'];
+                }
+            }
+        }
+
+        let currentLang = localStorage.getItem('tg_lang') || 'EN';
+        document.addEventListener('DOMContentLoaded', () => {
+            const switcher = document.getElementById('langSwitcher');
+            if(switcher) {
+                switcher.addEventListener('click', () => {
+                    const langs = ['EN', 'HI', 'BN', 'TA'];
+                    let idx = langs.indexOf(currentLang);
+                    currentLang = langs[(idx + 1) % langs.length];
+                    localStorage.setItem('tg_lang', currentLang);
+                    applyLanguage(currentLang);
+                });
+            }
+            applyLanguage(currentLang);
+        });
+
+        const indianStates = {
+            "AP": { name: "Andhra Pradesh", districts: [] },
+            "AR": { name: "Arunachal Pradesh", districts: [] },
+            "AS": { name: "Assam", districts: [] },
+            "BR": { name: "Bihar", districts: [] },
+            "CG": { name: "Chhattisgarh", districts: [] },
+            "GA": { name: "Goa", districts: [] },
+            "GJ": { name: "Gujarat", districts: ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Bhavnagar", "Jamnagar"] },
+            "HR": { name: "Haryana", districts: [] },
+            "HP": { name: "Himachal Pradesh", districts: [] },
+            "JH": { name: "Jharkhand", districts: [] },
+            "KA": { name: "Karnataka", districts: [] },
+            "KL": { name: "Kerala", districts: [] },
+            "MP": { name: "Madhya Pradesh", districts: [] },
+            "MH": { name: "Maharashtra", districts: ["Mumbai", "Pune", "Nagpur", "Thane", "Nashik", "Aurangabad"] },
+            "MN": { name: "Manipur", districts: [] },
+            "ML": { name: "Meghalaya", districts: [] },
+            "MZ": { name: "Mizoram", districts: [] },
+            "NL": { name: "Nagaland", districts: [] },
+            "OR": { name: "Odisha", districts: [] },
+            "PB": { name: "Punjab", districts: ["Ludhiana", "Amritsar", "Jalandhar", "Patiala", "Bathinda"] },
+            "RJ": { name: "Rajasthan", districts: [] },
+            "SK": { name: "Sikkim", districts: [] },
+            "TN": { name: "Tamil Nadu", districts: ["Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", "Salem"] },
+            "TG": { name: "Telangana", districts: [] },
+            "TR": { name: "Tripura", districts: [] },
+            "UP": { name: "Uttar Pradesh", districts: ["Lucknow", "Kanpur", "Varanasi", "Agra", "Noida", "Ghaziabad"] },
+            "UK": { name: "Uttarakhand", districts: [] },
+            "WB": { name: "West Bengal", districts: [] },
+            "AN": { name: "Andaman and Nicobar Islands", districts: [] },
+            "CH": { name: "Chandigarh", districts: [] },
+            "DN": { name: "Dadra and Nagar Haveli and Daman and Diu", districts: [] },
+            "DL": { name: "Delhi", districts: ["Central Delhi", "East Delhi", "New Delhi", "North Delhi", "South Delhi"] },
+            "JK": { name: "Jammu and Kashmir", districts: [] },
+            "LA": { name: "Ladakh", districts: [] },
+            "LD": { name: "Lakshadweep", districts: [] },
+            "PY": { name: "Puducherry", districts: [] }
+        };
+
+        // Form State
+        let formState = {
+            complaintType: '',
+            customComplaint: '',
+            severity: 3,
+            title: '',
+            description: '',
+            state: '',
+            district: '',
+            pincode: '',
+            files: [], // Kept locally, not in localStorage
+            audioBlob: null,
+            companyName: '',
+            companyAddress: ''
+        };
+
+        // DOM Elements
+        const DOM = {
+            formArea: document.getElementById('mainFormArea'),
+            sliderCards: document.querySelectorAll('button[role="option"]'),
+            customCardBtn: document.getElementById('customCardBtn'),
+            customContainer: document.getElementById('customTypeContainer'),
+            customInput: document.getElementById('customComplaintInput'),
+            severitySlider: document.getElementById('severitySlider'),
+            severityBadge: document.getElementById('severityBadge'),
+            title: document.getElementById('complaintTitle'),
+            description: document.getElementById('complaintText'),
+            stateSelect: document.getElementById('stateInput'),
+            districtSelect: document.getElementById('districtInput'),
+            pincodeInput: document.getElementById('pincodeInput'),
+            draftStatus: document.getElementById('draftStatus'),
+            formProgress: document.getElementById('formProgress'),
+            
+            // Uploads
+            dropZone: document.getElementById('dropZone'),
+            fileInput: document.getElementById('evidenceUpload'),
+            previewContainer: document.getElementById('filePreviewContainer'),
+            
+            // Voice
+            voiceBtn: document.getElementById('voiceNoteBtn'),
+            voiceBtnText: document.getElementById('voiceBtnText'),
+            voiceUI: document.getElementById('voiceNoteUI'),
+            recordingState: document.getElementById('recordingState'),
+            playbackState: document.getElementById('playbackState'),
+            stopVoiceBtn: document.getElementById('stopVoiceBtn'),
+            pauseVoiceBtn: document.getElementById('pauseVoiceBtn'),
+            deleteVoiceBtn: document.getElementById('deleteVoiceBtn'),
+            recordingTimer: document.getElementById('recordingTimer'),
+            audioPlayback: document.getElementById('audioPlayback'),
+            micPulse: document.getElementById('micPulse'),
+            recordingStatusText: document.getElementById('recordingStatusText'),
+            pauseIcon: document.getElementById('pauseIcon'),
+
+            // Toolbar
+            toolbarAttach: document.getElementById('toolbarAttachBtn'),
+            toolbarList: document.getElementById('toolbarListBtn'),
+            toolbarDictate: document.getElementById('toolbarDictateBtn'),
+
+            // Modal
+            trackModal: document.getElementById('trackModal'),
+            trackBackdrop: document.getElementById('trackModalBackdrop'),
+            trackContent: document.getElementById('trackModalContent'),
+            openTrackModalBtn: document.getElementById('openTrackModalBtn'),
+            closeTrackModalBtn: document.getElementById('closeTrackModalBtn'),
+            verifyTrackBtn: document.getElementById('verifyTrackBtn'),
+            
+            // Company Input
+            companyName: document.getElementById('companyNameInput'),
+            companyAddress: document.getElementById('companyAddressInput')
+        };
+
+        // --- Helper: Toast Notification ---
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast-enter px-4 py-2 rounded-lg shadow-lg text-sm font-medium border flex items-center gap-2 ${
+                type === 'success' ? 'bg-emerald-500/90 border-emerald-500 text-white' : 'bg-rose-500/90 border-rose-500 text-white'
+            }`;
+            toast.innerHTML = `<span class="material-symbols-outlined text-[18px]">${type === 'success' ? 'check_circle' : 'error'}</span> ${message}`;
+            document.getElementById('toastContainer').appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // --- Form State Management & Auto-save ---
+        let saveTimeout;
+        function saveDraft() {
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(() => {
+                formState.title = DOM.title.value;
+                formState.description = DOM.description.value;
+                formState.customComplaint = DOM.customInput.value;
+                formState.pincode = DOM.pincodeInput.value;
+                formState.companyName = DOM.companyName.value;
+                formState.companyAddress = DOM.companyAddress.value;
+                
+                const dataToSave = { ...formState };
+                delete dataToSave.files; // Don't stringify files
+                delete dataToSave.audioBlob; 
+                
+                localStorage.setItem('threadguard_draft', JSON.stringify(dataToSave));
+                
+                DOM.draftStatus.style.opacity = '1';
+                setTimeout(() => DOM.draftStatus.style.opacity = '0', 2000);
+                updateProgress();
+            }, 1000);
+        }
+
+        function restoreDraft() {
+            const saved = localStorage.getItem('threadguard_draft');
+            if (saved) {
+                try {
+                    const data = JSON.parse(saved);
+                    Object.assign(formState, data);
+                    
+                    // Restore UI
+                    if(formState.title) DOM.title.value = formState.title;
+                    if(formState.description) DOM.description.value = formState.description;
+                    if(formState.pincode) DOM.pincodeInput.value = formState.pincode;
+                    if(formState.companyName) DOM.companyName.value = formState.companyName;
+                    if(formState.companyAddress) DOM.companyAddress.value = formState.companyAddress;
+                    
+                    // Severity
+                    DOM.severitySlider.value = formState.severity;
+                    updateSeverityUI(formState.severity);
+
+                    // Complaint Type
+                    if(formState.complaintType) {
+                        const targetCard = Array.from(DOM.sliderCards).find(c => c.dataset.value === formState.complaintType);
+                        if(targetCard) selectComplaintCard(targetCard);
+                    }
+                    if(formState.customComplaint) {
+                        DOM.customInput.value = formState.customComplaint;
+                    }
+
+                    // Location
+                    if(formState.state) {
+                        DOM.stateSelect.value = formState.state;
+                        populateDistricts(formState.state);
+                        if(formState.district) DOM.districtSelect.value = formState.district;
+                    }
+
+                    showToast('Draft restored securely');
+                    updateProgress();
+                } catch(e) { console.error("Draft restore failed", e); }
+            }
+        }
+
+        function updateProgress() {
+            let fieldsFilled = 0;
+            const totalFields = 4; // Type, Details, State, Desc
+            if(formState.complaintType || formState.customComplaint) fieldsFilled++;
+            if(DOM.title.value.trim() !== '') fieldsFilled++;
+            if(DOM.description.value.trim() !== '') fieldsFilled++;
+            if(DOM.stateSelect.value) fieldsFilled++;
+            
+            const pct = Math.max(10, (fieldsFilled / totalFields) * 100);
+            DOM.formProgress.style.width = `${pct}%`;
+        }
+
+        // Attach listeners for auto-save
+        [DOM.title, DOM.description, DOM.customInput, DOM.pincodeInput, DOM.companyName, DOM.companyAddress].forEach(el => {
+            if(el) el.addEventListener('input', saveDraft);
+        });
+
+        // --- 1. Complaint Type Logic ---
+        function selectComplaintCard(selectedCard) {
+            DOM.sliderCards.forEach(c => {
+                c.setAttribute('aria-selected', 'false');
+                c.className = c.className.replace('bg-brand-accent/10 border-2 border-brand-accent', 'bg-slate-800/40 border border-brand-border');
+                c.className = c.className.replace('ring-2 ring-brand-accent', '');
+                const icon = c.querySelector('.material-symbols-outlined');
+                icon.classList.remove('text-brand-accent');
+                icon.classList.add('text-slate-400');
+            });
+
+            selectedCard.setAttribute('aria-selected', 'true');
+            selectedCard.className = selectedCard.className.replace('bg-slate-800/40 border border-brand-border', 'bg-brand-accent/10 border-2 border-brand-accent');
+            const currentIcon = selectedCard.querySelector('.material-symbols-outlined');
+            currentIcon.classList.remove('text-slate-400');
+            currentIcon.classList.add('text-brand-accent');
+
+            formState.complaintType = selectedCard.dataset.value;
+
+            if (selectedCard.dataset.value === 'Custom') {
+                DOM.customContainer.classList.remove('max-h-0', 'opacity-0');
+                DOM.customContainer.classList.add('max-h-[100px]', 'opacity-100');
+                setTimeout(() => DOM.customInput.focus(), 100);
+            } else {
+                DOM.customContainer.classList.add('max-h-0', 'opacity-0');
+                DOM.customContainer.classList.remove('max-h-[100px]', 'opacity-100');
+                DOM.customInput.value = '';
+                formState.customComplaint = '';
+            }
+            saveDraft();
+        }
+
+        DOM.sliderCards.forEach(card => {
+            card.addEventListener('click', () => selectComplaintCard(card));
+        });
+
+        // Severity Logic
+        function updateSeverityUI(val) {
+            const badges = {
+                1: { text: 'Low Severity', color: 'bg-slate-500/10 text-slate-400' },
+                2: { text: 'Medium Severity', color: 'bg-amber-500/10 text-amber-400' },
+                3: { text: 'High Severity', color: 'bg-brand-accent/10 text-brand-accent' },
+                4: { text: 'Critical Severity', color: 'bg-rose-600 text-white animate-pulse' }
+            };
+            DOM.severityBadge.className = `text-[11px] font-medium px-2 py-0.5 rounded transition-all ${badges[val].color}`;
+            DOM.severityBadge.innerText = badges[val].text;
+            
+            // Text highlights below slider
+            document.querySelectorAll('#severitySlider ~ div span').forEach((span, idx) => {
+                span.className = (idx + 1 == val) ? (val >= 3 ? 'text-brand-accent font-bold' : 'text-white font-bold') : '';
+            });
+            formState.severity = parseInt(val);
+            saveDraft();
+        }
+        DOM.severitySlider.addEventListener('input', (e) => updateSeverityUI(e.target.value));
+
+        // --- 2. Location Logic ---
+        function populateStates() {
+            Object.keys(indianStates).forEach(code => {
+                const opt = document.createElement('option');
+                opt.value = code;
+                opt.textContent = indianStates[code].name;
+                DOM.stateSelect.appendChild(opt);
+            });
+        }
+
+        function populateDistricts(stateCode) {
+            const oldSelect = document.getElementById('districtInput');
+            const icon = document.getElementById('districtIcon');
+            
+            if (stateCode && indianStates[stateCode]) {
+                const districts = indianStates[stateCode].districts;
+                if (districts && districts.length > 0) {
+                    // Use select
+                    if (oldSelect.tagName !== 'SELECT') {
+                        const newSelect = document.createElement('select');
+                        newSelect.id = 'districtInput';
+                        newSelect.className = 'w-full bg-slate-800/50 border border-brand-border rounded-xl px-16px min-h-[48px] text-sm focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors text-white appearance-none cursor-pointer';
+                        newSelect.addEventListener('change', (e) => { formState.district = e.target.value; saveDraft(); });
+                        DOM.districtSelect = newSelect;
+                        oldSelect.replaceWith(newSelect);
+                        if (icon) icon.style.display = 'block';
+                    }
+                    DOM.districtSelect.innerHTML = '<option value="" disabled selected>Select City/District</option>';
+                    districts.forEach(dist => {
+                        const opt = document.createElement('option');
+                        opt.value = dist;
+                        opt.textContent = dist;
+                        DOM.districtSelect.appendChild(opt);
+                    });
+                    DOM.districtSelect.disabled = false;
+                } else {
+                    // Use input
+                    if (oldSelect.tagName !== 'INPUT') {
+                        const newInput = document.createElement('input');
+                        newInput.type = 'text';
+                        newInput.id = 'districtInput';
+                        newInput.placeholder = 'Enter district name';
+                        newInput.className = 'w-full bg-slate-800/50 border border-brand-border rounded-xl px-16px min-h-[48px] text-sm focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors text-white placeholder:text-slate-500';
+                        newInput.addEventListener('input', (e) => { formState.district = e.target.value; saveDraft(); });
+                        DOM.districtSelect = newInput;
+                        oldSelect.replaceWith(newInput);
+                        if (icon) icon.style.display = 'none';
+                    }
+                    DOM.districtSelect.value = formState.district || '';
+                    DOM.districtSelect.disabled = false;
+                }
+            } else {
+                if (oldSelect.tagName !== 'SELECT') {
+                    const newSelect = document.createElement('select');
+                    newSelect.id = 'districtInput';
+                    newSelect.className = 'w-full bg-slate-800/50 border border-brand-border rounded-xl px-16px min-h-[48px] text-sm focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors text-white appearance-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
+                    DOM.districtSelect = newSelect;
+                    oldSelect.replaceWith(newSelect);
+                    if (icon) icon.style.display = 'block';
+                }
+                DOM.districtSelect.innerHTML = '<option value="" disabled selected>Select State first</option>';
+                DOM.districtSelect.disabled = true;
+            }
+        }
+
+        DOM.stateSelect.addEventListener('change', (e) => {
+            formState.state = e.target.value;
+            populateDistricts(e.target.value);
+            saveDraft();
+        });
+
+        DOM.districtSelect.addEventListener('change', (e) => {
+            formState.district = e.target.value;
+            saveDraft();
+        });
+
+        // --- Location Auto-detect (Pincode & GPS) ---
+        DOM.pincodeInput.addEventListener('input', (e) => {
+            const val = e.target.value.replace(/\D/g, '');
+            e.target.value = val;
+            if (val.length === 6) {
+                e.target.classList.add('border-slate-500'); // loading state
+                fetch(`https://api.postalpincode.in/pincode/${val}`)
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data[0].Status === "Success") {
+                            const details = data[0].PostOffice[0];
+                            const stateName = details.State;
+                            const districtName = details.District;
+                            
+                            let stateCode = "";
+                            for (let code in indianStates) {
+                                if (indianStates[code].name.toLowerCase() === stateName.toLowerCase()) {
+                                    stateCode = code;
+                                    break;
+                                }
+                            }
+                            
+                            if (stateCode) {
+                                DOM.stateSelect.value = stateCode;
+                                formState.state = stateCode;
+                                populateDistricts(stateCode);
+                                
+                                if (DOM.districtSelect.tagName === 'SELECT') {
+                                    const options = Array.from(DOM.districtSelect.options).map(o => o.value.toLowerCase());
+                                    if (options.includes(districtName.toLowerCase())) {
+                                        DOM.districtSelect.value = districtName;
+                                    }
+                                } else {
+                                    DOM.districtSelect.value = districtName;
+                                }
+                                formState.district = DOM.districtSelect.value;
+                                
+                                e.target.classList.remove('border-slate-500', 'border-rose-500');
+                                e.target.classList.add('border-emerald-500');
+                                showToast("Location auto-filled via Pincode");
+                                saveDraft();
+                            }
+                        } else {
+                            e.target.classList.remove('border-slate-500', 'border-emerald-500');
+                            e.target.classList.add('border-rose-500');
+                            showToast("Invalid Pincode", "error");
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Pincode API error", err);
+                        e.target.classList.remove('border-slate-500', 'border-emerald-500');
+                    });
+            } else {
+                e.target.classList.remove('border-emerald-500', 'border-rose-500');
+            }
+        });
+
+        DOM.gpsDetectBtn = document.getElementById('gpsDetectBtn');
+        DOM.gpsDetectBtn.addEventListener('click', () => {
+            const btn = DOM.gpsDetectBtn;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[18px]">autorenew</span> Detecting...';
+            btn.disabled = true;
+
+            if ("geolocation" in navigator) {
+                navigator.geolocation.getCurrentPosition((position) => {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    
+                    fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`)
+                        .then(res => res.json())
+                        .then(data => {
+                            if (data && data.address) {
+                                const stateName = data.address.state;
+                                const districtName = data.address.state_district || data.address.city || data.address.county;
+                                
+                                let stateCode = "";
+                                for (let code in indianStates) {
+                                    if (stateName && indianStates[code].name.toLowerCase() === stateName.toLowerCase()) {
+                                        stateCode = code;
+                                        break;
+                                    }
+                                }
+                                
+                                if (stateCode) {
+                                    DOM.stateSelect.value = stateCode;
+                                    formState.state = stateCode;
+                                    populateDistricts(stateCode);
+                                    
+                                    if (districtName) {
+                                        let cleanDistrict = districtName.replace(' District', '');
+                                        if (DOM.districtSelect.tagName === 'SELECT') {
+                                            const match = Array.from(DOM.districtSelect.options).find(o => o.value.toLowerCase().includes(cleanDistrict.toLowerCase()) || cleanDistrict.toLowerCase().includes(o.value.toLowerCase()));
+                                            if(match) DOM.districtSelect.value = match.value;
+                                        } else {
+                                            DOM.districtSelect.value = cleanDistrict;
+                                        }
+                                        formState.district = DOM.districtSelect.value;
+                                    }
+                                    
+                                    showToast("Location detected from GPS");
+                                    saveDraft();
+                                }
+                            }
+                            btn.innerHTML = '<span class="material-symbols-outlined text-[18px] text-emerald-400">check</span> Found';
+                            setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 3000);
+                        })
+                        .catch(err => {
+                            console.error("Geocoding error", err);
+                            showToast("Error resolving location", "error");
+                            btn.innerHTML = originalText;
+                            btn.disabled = false;
+                        });
+                }, (err) => {
+                    console.error("GPS error", err);
+                    showToast("GPS access denied", "error");
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                });
+            } else {
+                showToast("Geolocation not supported", "error");
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        });
+
+        // --- 3. Toolbar Logic ---
+        DOM.toolbarAttach.addEventListener('click', () => DOM.fileInput.click());
+        DOM.toolbarList.addEventListener('click', () => {
+            const cursor = DOM.description.selectionStart;
+            const text = DOM.description.value;
+            DOM.description.value = text.slice(0, cursor) + '\n• ' + text.slice(cursor);
+            DOM.description.focus();
+            saveDraft();
+        });
+        DOM.toolbarDictate.addEventListener('click', () => {
+            showToast('Speech Recognition starting...');
+            // Mock insertion
+            setTimeout(() => {
+                DOM.description.value += " [Voice dictation inserted] ";
+                saveDraft();
+            }, 1000);
+        });
+
+        // --- 4. Evidence Upload Logic ---
+        function handleFiles(files) {
+            const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'audio/mpeg', 'audio/wav', 'audio/x-m4a'];
+            
+            Array.from(files).forEach(file => {
+                if (!allowedTypes.includes(file.type) && !file.name.endsWith('.m4a')) {
+                    showToast(`File type not supported: ${file.name}`, 'error');
+                    return;
+                }
+                if (file.size > 10 * 1024 * 1024) {
+                    showToast(`File too large (Max 10MB): ${file.name}`, 'error');
+                    return;
+                }
+                
+                formState.files.push(file);
+                renderFilePreview(file);
+            });
+        }
+
+        function renderFilePreview(file) {
+            const div = document.createElement('div');
+            div.className = 'flex items-center justify-between bg-slate-800/80 border border-brand-border rounded-xl p-2 pr-4';
+            
+            let icon = 'description';
+            if(file.type.startsWith('image/')) icon = 'image';
+            else if(file.type.startsWith('audio/')) icon = 'audio_file';
+            
+            div.innerHTML = `
+                <div class="flex items-center gap-3 overflow-hidden">
+                    <div class="w-10 h-10 rounded bg-slate-700 flex items-center justify-center shrink-0">
+                        ${file.type.startsWith('image/') ? `<img src="${URL.createObjectURL(file)}" class="w-full h-full object-cover rounded" alt="Preview">` : `<span class="material-symbols-outlined text-slate-400">${icon}</span>`}
+                    </div>
+                    <div class="flex flex-col overflow-hidden">
+                        <span class="text-sm font-medium text-white truncate">${file.name}</span>
+                        <span class="text-xs text-slate-400">${(file.size / 1024).toFixed(1)} KB</span>
+                    </div>
+                </div>
+                <button type="button" class="text-slate-500 hover:text-rose-400 p-1 transition-colors delete-file-btn" aria-label="Remove file">
+                    <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+            `;
+            
+            div.querySelector('.delete-file-btn').addEventListener('click', () => {
+                formState.files = formState.files.filter(f => f !== file);
+                div.remove();
+            });
+            
+            DOM.previewContainer.appendChild(div);
+        }
+
+        // Drag & Drop
+        DOM.dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            DOM.dropZone.classList.add('border-brand-accent', 'bg-slate-800/50');
+        });
+        DOM.dropZone.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            DOM.dropZone.classList.remove('border-brand-accent', 'bg-slate-800/50');
+        });
+        DOM.dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            DOM.dropZone.classList.remove('border-brand-accent', 'bg-slate-800/50');
+            handleFiles(e.dataTransfer.files);
+        });
+        DOM.fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+        // --- 5. Voice Recording Logic (MediaRecorder) ---
+        let mediaRecorder;
+        let audioChunks = [];
+        let recordTimerInterval;
+        let secondsRecorded = 0;
+        let isRecordingPaused = false;
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2, '0');
+            const s = (sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        DOM.voiceBtn.addEventListener('click', async () => {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                
+                mediaRecorder.ondataavailable = (e) => {
+                    if (e.data.size > 0) audioChunks.push(e.data);
+                };
+                
+                mediaRecorder.onstop = () => {
+                    clearInterval(recordTimerInterval);
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/mp3' });
+                    formState.audioBlob = audioBlob;
+                    
+                    const audioUrl = URL.createObjectURL(audioBlob);
+                    DOM.audioPlayback.src = audioUrl;
+                    
+                    // Update UI
+                    DOM.recordingState.classList.add('hidden');
+                    DOM.playbackState.classList.remove('hidden');
+                    DOM.playbackState.classList.add('flex');
+                    
+                    // Stop tracks
+                    stream.getTracks().forEach(track => track.stop());
+
+                    // Mock Transcription
+                    showToast("Transcribing audio...", "success");
+                    setTimeout(() => {
+                        const currentText = DOM.description.value.trim();
+                        DOM.description.value = currentText ? currentText + "\n\nमेरे मालिक ने पिछले 3 महीने से वेतन नहीं दिया है।" : "मेरे मालिक ने पिछले 3 महीने से वेतन नहीं दिया है।";
+                        DOM.description.style.height = 'auto';
+                        DOM.description.style.height = DOM.description.scrollHeight + 'px';
+                        document.getElementById('transcriptionBadgeContainer').classList.remove('hidden');
+                        saveDraft();
+                        showToast("Audio transcribed successfully");
+                    }, 2000);
+                };
+
+                // UI Transition
+                DOM.voiceBtn.classList.add('hidden');
+                DOM.voiceUI.classList.remove('hidden');
+                DOM.recordingState.classList.remove('hidden');
+                DOM.playbackState.classList.add('hidden');
+                DOM.playbackState.classList.remove('flex');
+                
+                // Start
+                audioChunks = [];
+                secondsRecorded = 0;
+                isRecordingPaused = false;
+                DOM.recordingTimer.innerText = "00:00";
+                DOM.pauseIcon.innerText = "pause";
+                DOM.recordingStatusText.innerText = "Recording Audio...";
+                DOM.micPulse.classList.add('animate-pulse');
+                
+                mediaRecorder.start(200);
+                
+                recordTimerInterval = setInterval(() => {
+                    if(!isRecordingPaused) {
+                        secondsRecorded++;
+                        DOM.recordingTimer.innerText = formatTime(secondsRecorded);
+                    }
+                }, 1000);
+
+            } catch (err) {
+                console.error("Mic error:", err);
+                showToast("Microphone access denied or unavailable.", "error");
+            }
+        });
+
+        DOM.pauseVoiceBtn.addEventListener('click', () => {
+            if (mediaRecorder.state === 'recording') {
+                mediaRecorder.pause();
+                isRecordingPaused = true;
+                DOM.pauseIcon.innerText = "play_arrow";
+                DOM.recordingStatusText.innerText = "Paused";
+                DOM.micPulse.classList.remove('animate-pulse');
+            } else if (mediaRecorder.state === 'paused') {
+                mediaRecorder.resume();
+                isRecordingPaused = false;
+                DOM.pauseIcon.innerText = "pause";
+                DOM.recordingStatusText.innerText = "Recording Audio...";
+                DOM.micPulse.classList.add('animate-pulse');
+            }
+        });
+
+        DOM.stopVoiceBtn.addEventListener('click', () => {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+            }
+        });
+
+        DOM.deleteVoiceBtn.addEventListener('click', () => {
+            formState.audioBlob = null;
+            DOM.audioPlayback.src = '';
+            DOM.voiceUI.classList.add('hidden');
+            DOM.voiceBtn.classList.remove('hidden');
+            DOM.voiceBtnText.innerText = "Re-record Voice Note";
+        });
+
+
+        // --- 6. Tracking Modal Logic ---
+        function toggleModal(show) {
+            if (show) {
+                DOM.trackModal.classList.remove('hidden');
+                // trigger reflow
+                void DOM.trackModal.offsetWidth;
+                DOM.trackBackdrop.classList.remove('opacity-0');
+                DOM.trackContent.classList.remove('translate-y-full', 'sm:translate-y-10', 'opacity-0');
+            } else {
+                DOM.trackBackdrop.classList.add('opacity-0');
+                DOM.trackContent.classList.add('translate-y-full', 'sm:translate-y-10', 'opacity-0');
+                setTimeout(() => DOM.trackModal.classList.add('hidden'), 300);
+            }
+        }
+
+        DOM.openTrackModalBtn.addEventListener('click', (e) => { e.preventDefault(); toggleModal(true); });
+        DOM.closeTrackModalBtn.addEventListener('click', () => toggleModal(false));
+        DOM.trackBackdrop.addEventListener('click', () => toggleModal(false));
+
+        DOM.verifyTrackBtn.addEventListener('click', () => {
+            const id = document.getElementById('trackIdInput').value;
+            if(!id) return showToast('Enter Complaint ID', 'error');
+            
+            const btn = DOM.verifyTrackBtn;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[18px] align-middle">autorenew</span> Redirecting...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                window.location.href = `complaint_status.html?case_id=${encodeURIComponent(id)}`;
+            }, 800);
+        });
+
+        // --- 7. Main Submission Logic ---
+        document.getElementById('submitBtn').addEventListener('click', () => {
+            // Validation
+            const type = formState.complaintType === 'Custom' ? formState.customComplaint : formState.complaintType;
+            if (!type) return showToast('Please select a complaint type', 'error');
+            
+            const desc = DOM.description.value.trim();
+            if (!desc || desc.length < 20) {
+                DOM.description.focus();
+                return showToast('Please describe your complaint in detail (min 20 characters)', 'error');
+            }
+            
+            if (!formState.state) {
+                DOM.stateSelect.focus();
+                return showToast('Please select your state', 'error');
+            }
+
+            if (!formState.district) {
+                DOM.districtSelect.focus();
+                return showToast('Please select your city / district', 'error');
+            }
+
+            const btn = document.getElementById('submitBtn');
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[20px]">autorenew</span> Encrypting & Submitting...';
+            btn.disabled = true;
+
+            // Simulate 1.5s loading and navigate to confirmation
+            setTimeout(() => {
+                localStorage.removeItem('threadguard_draft'); // Clear draft on success
+                const generatedId = `TG-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+                const currentLang = localStorage.getItem("tg_lang") || "EN";
+                
+                const severityMap = { '1': 'Low', '2': 'Medium', '3': 'High', '4': 'Critical' };
+                
+                // Get State Name from Code
+                let stateName = formState.state;
+                if(indianStates[formState.state]) {
+                    stateName = indianStates[formState.state].name;
+                }
+
+                const resolvedNGO = findNGO(type, formState.district, stateName);
+                const resolvedDept = findLabourDept(stateName);
+                const lawReference = getLawReference(type);
+
+                const complaintData = {
+                    complaintId: generatedId,
+                    type: type,
+                    typeHindi: currentLang === 'HI' ? type : (type === 'Wage Theft' ? 'वेतन चोरी' : type),
+                    description: desc,
+                    severity: severityMap[formState.severity] || 'Medium',
+                    state: stateName,
+                    district: formState.district,
+                    pincode: formState.pincode,
+                    ngoName: resolvedNGO.name,
+                    ngoEmail: resolvedNGO.email,
+                    ngoPhone: resolvedNGO.phone,
+                    ngoAddress: resolvedNGO.address || "",
+                    deptName: resolvedDept.office,
+                    deptPhone: resolvedDept.helpline || resolvedDept.phone,
+                    deptSamadhan: resolvedDept.samadhan_url,
+                    lawReference: lawReference,
+                    submittedAt: new Date().toISOString(),
+                    lang: currentLang,
+                    status: "processing"
+                };
+                
+                localStorage.setItem('tg_complaint', JSON.stringify(complaintData));
+
+                // Append to history
+                let history = JSON.parse(localStorage.getItem('tg_history') || "[]");
+                history.unshift(complaintData); // newest first
+                localStorage.setItem('tg_history', JSON.stringify(history));
+
+                // Optional: Attempt to push to backend (non-blocking)
+                fetch("http://localhost:8000/api/agent/route", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(complaintData)
+                }).catch(err => console.log("Backend offline, relying on local storage routing."));
+
+                window.location.href = `confirmation.html?case_id=${generatedId}`;
+            }, 1500);
+        });
+
+        // Initialize Data
+        populateStates();
+        restoreDraft();
+
+    </script>
+</body>
+</html>

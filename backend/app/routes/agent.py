@@ -3,11 +3,15 @@ from pydantic import BaseModel
 from typing import Optional
 import os
 import tempfile
+import logging
 from app.services.whisper_service import transcribe_audio
 from app.services.classifier_service import classify_violation
 from app.services.agent_service import run_agent
 from app.utils.audio_converter import convert_to_wav
 from app.routes.transcribe import _check_upload_size, _check_audio_duration
+from app.db import insert_complaint, get_complaint
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
@@ -15,6 +19,64 @@ router = APIRouter()
 class TextProcessRequest(BaseModel):
     text: str
     district: Optional[str] = "Unknown District"
+
+
+class RouteComplaintRequest(BaseModel):
+    complaintId: str
+    type: str
+    severity: str
+    state: str
+    district: Optional[str] = ""
+    ngoName: str
+    deptName: str
+    lawReference: str
+    submittedAt: str
+    status: str = "processing"
+
+
+@router.post("/agent/route")
+async def route_complaint_frontend(req: RouteComplaintRequest):
+    """
+    Receives pre-routed complaint from the frontend form.
+    Persists to SQLite and returns acknowledgment.
+    Routing is already done client-side — no AI pipeline needed here.
+    """
+    try:
+        insert_complaint({
+            "complaintId":  req.complaintId,
+            "type":         req.type,
+            "description":  "",
+            "severity":     req.severity,
+            "state":        req.state,
+            "district":     req.district or "",
+            "pincode":      "",
+            "ngoName":      req.ngoName,
+            "ngoEmail":     "",
+            "deptName":     req.deptName,
+            "deptPhone":    "",
+            "deptSamadhan": "",
+            "lawReference": req.lawReference,
+            "lang":         "EN",
+            "submittedAt":  req.submittedAt,
+            "status":       req.status,
+        })
+        logger.info(
+            f"[ThreadGuard] Case {req.complaintId} saved — {req.type} in {req.state} "
+            f"(Severity: {req.severity}) → NGO: {req.ngoName}"
+        )
+    except Exception as exc:
+        logger.error(f"[ThreadGuard] DB write failed for {req.complaintId}: {exc}")
+        # Don't 500 — frontend already has localStorage copy; log and ack
+    return {"status": "received", "case_id": req.complaintId}
+
+
+@router.get("/complaints/{case_id}")
+async def get_complaint_status(case_id: str):
+    """Look up a complaint by Case ID. Used by complaint_status.html for live polling."""
+    record = get_complaint(case_id)
+    if not record:
+        raise HTTPException(status_code=404, detail=f"Case '{case_id}' not found")
+    return record
 
 
 @router.post("/agent/process/text")
@@ -70,14 +132,20 @@ async def process_voice(
 
         transcription = transcribe_audio(wav_path)
         transcript_text = transcription["text"]
+        transcript_english = transcription.get("text_english", transcript_text)
 
-        classification = classify_violation(transcript_text)
+        # Classify and run agent using the ENGLISH text so the classifier understands it
+        classification = classify_violation(transcript_english)
         result = run_agent(
-            transcript=transcript_text,
+            transcript=transcript_english,
             classification=classification,
             district=district,
         )
+        
+        # Override the transcript in the result with the ORIGINAL NATIVE text
+        # so the worker sees it in their friendly language in the dashboard.
         result["transcript"] = transcript_text
+        result["transcript_english"] = transcript_english
         result["language_detected"] = transcription.get("language", "unknown")
         result["model_used"] = transcription.get("model_used", "unknown")
         return result

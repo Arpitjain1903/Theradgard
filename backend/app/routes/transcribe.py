@@ -33,6 +33,8 @@ def _check_audio_duration(wav_path: str) -> None:
     """
     try:
         from pydub import AudioSegment
+        AudioSegment.converter = r"C:\Users\arpit\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-8.1.1-full_build\bin\ffmpeg.exe"
+        AudioSegment.ffprobe   = r"C:\Users\arpit\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-8.1.1-full_build\bin\ffprobe.exe"
         audio = AudioSegment.from_file(wav_path)
         duration_sec = len(audio) / 1000.0
         if duration_sec > MAX_DURATION_SEC:

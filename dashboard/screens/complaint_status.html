@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Status - ThreadGuard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <style>
+        body {
+            background-color: #1B1E2F;
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-card {
+            background-color: #242F49;
+            border: 1px solid #384358;
+        }
+        .accent-border {
+            border-color: #B51A2B;
+        }
+        .accent-text {
+            color: #B51A2B;
+        }
+        .peach-text {
+            color: #FFA586;
+        }
+        .pulsing-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #FFFFFF;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div id="app" class="w-full max-width-[480px] flex flex-col hidden">
+        <!-- Top Bar -->
+        <div class="flex justify-between items-center p-4 border-b border-[#384358]">
+            <button onclick="window.history.back()" class="material-symbols-outlined text-white">arrow_back</button>
+            <div class="text-center">
+                <h1 class="text-base font-bold text-white">Complaint Status</h1>
+                <p class="text-[11px] peach-text">शिकायत की स्थिति</p>
+            </div>
+            <span class="material-symbols-outlined text-slate-400">more_vert</span>
+        </div>
+
+        <!-- Section 1 — CASE HEADER CARD -->
+        <div class="glass-card rounded-xl p-4 m-4 flex justify-between items-center">
+            <div>
+                <p class="text-[10px] uppercase text-slate-500 font-medium tracking-widest">CASE / केस</p>
+                <h2 id="displayId" class="text-xl font-semibold text-white mt-1"></h2>
+            </div>
+            <div id="statusBadge" class="text-[10px] font-bold px-3 py-1 rounded-full border"></div>
+        </div>
+
+        <!-- Section 2 — TIMELINE STEPPER -->
+        <div class="px-4 py-2">
+            <!-- Step 1 -->
+            <div class="flex gap-4 relative">
+                <div class="flex flex-col items-center">
+                    <div class="w-5 h-5 rounded-full bg-[#B51A2B] flex items-center justify-center z-10">
+                        <span class="material-symbols-outlined text-white text-xs">check</span>
+                    </div>
+                    <div class="w-0.5 h-full bg-[#B51A2B]"></div>
+                </div>
+                <div class="flex-1 pb-6">
+                    <div class="flex justify-between items-baseline">
+                        <div>
+                            <h3 class="text-sm font-semibold text-white">Complaint Filed</h3>
+                            <p class="text-xs text-slate-500">शिकायत दर्ज की गई</p>
+                        </div>
+                        <span id="step1Time" class="text-xs text-slate-400"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="flex gap-4 relative">
+                <div class="flex flex-col items-center">
+                    <div class="w-5 h-5 rounded-full bg-[#B51A2B] flex items-center justify-center z-10">
+                        <div class="pulsing-dot"></div>
+                    </div>
+                    <div class="w-0.5 h-full border-l-2 border-dashed border-[#384358]"></div>
+                </div>
+                <div class="flex-1 pb-6">
+                    <div class="flex justify-between items-baseline">
+                        <div>
+                            <h3 class="text-sm font-semibold text-white">Under Review</h3>
+                            <p class="text-xs text-slate-500">समीक्षा के तहत</p>
+                        </div>
+                        <span id="step2Time" class="text-xs text-slate-400"></span>
+                    </div>
+                    <div class="glass-card rounded-lg p-3 mt-2 text-xs text-slate-300">
+                        <p id="step2Desc"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="flex gap-4 relative">
+                <div class="flex flex-col items-center">
+                    <div class="w-5 h-5 rounded-full border-1.5 border-[#384358] bg-transparent z-10"></div>
+                    <div class="w-0.5 h-full border-l-2 border-dashed border-[#384358]"></div>
+                </div>
+                <div class="flex-1 pb-6">
+                    <h3 class="text-sm font-semibold text-white">NGO Contacted</h3>
+                    <p id="step3Sub" class="text-xs text-slate-500"></p>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="flex gap-4 relative">
+                <div class="flex flex-col items-center">
+                    <div class="w-5 h-5 rounded-full border-1.5 border-[#384358] bg-transparent z-10"></div>
+                </div>
+                <div class="flex-1 pb-4">
+                    <h3 class="text-sm font-semibold text-white">Resolution</h3>
+                    <p class="text-xs text-slate-500">आपकी शिकायत का समाधान होगा</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3 — UPDATES FEED -->
+        <div class="px-4 py-2">
+            <div class="flex items-center gap-2 mb-3">
+                <span class="material-symbols-outlined peach-text text-sm">schedule</span>
+                <h2 class="text-[11px] uppercase peach-text font-medium tracking-widest">UPDATES / अपडेट्स</h2>
+            </div>
+
+            <!-- Card 1 -->
+            <div class="glass-card border-l-3 border-l-[#B51A2B] rounded-lg p-3 mb-3 flex flex-col gap-1">
+                <div class="flex justify-between items-center text-xs">
+                    <div class="flex items-center gap-1">
+                        <span class="material-symbols-outlined text-slate-400 text-sm">corporate_fare</span>
+                        <span id="update1NGO" class="font-semibold text-white"></span>
+                    </div>
+                    <span id="update1Time" class="text-slate-500"></span>
+                </div>
+                <p id="update1Body" class="text-xs text-slate-300"></p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="glass-card border-l-3 border-l-[#B51A2B] rounded-lg p-3 mb-4 flex flex-col gap-1">
+                <div class="flex justify-between items-center text-xs">
+                    <div class="flex items-center gap-1">
+                        <span class="material-symbols-outlined text-slate-400 text-sm">robot</span>
+                        <span class="font-semibold text-white">System</span>
+                    </div>
+                    <span id="update2Time" class="text-slate-500"></span>
+                </div>
+                <p class="text-xs text-slate-300">Automated verification completed. Document integrity confirmed.</p>
+            </div>
+        </div>
+
+        <!-- Bottom — CONTACT SUPPORT BUTTON -->
+        <div class="border-t border-[#384358] bg-[#242F49]">
+            <button id="contactSupportBtn" class="w-full py-4 flex flex-col items-center justify-center gap-0.5 transition hover:bg-slate-800">
+                <div class="flex items-center gap-1">
+                    <span class="material-symbols-outlined peach-text text-sm">headset_mic</span>
+                    <span class="text-xs font-semibold peach-text uppercase">CONTACT SUPPORT</span>
+                </div>
+                <p class="text-[10px] text-slate-400">सहायता से संपर्क करें</p>
+            </button>
+        </div>
+    </div>
+
+    <!-- Fallback if no complaint -->
+    <div id="noComplaint" class="w-full max-width-[480px] flex flex-col gap-4 text-center hidden">
+        <p class="text-white">No complaint found. Please file a complaint first.</p>
+        <button onclick="window.location.href='file_a_complaint_2.html'" class="w-full bg-[#B51A2B] text-white font-semibold py-3 rounded-lg text-sm">
+            File a Complaint
+        </button>
+    </div>
+
+    <script>
+        const complaint = JSON.parse(localStorage.getItem('tg_complaint'));
+        const lang = localStorage.getItem('tg_lang') || 'EN';
+
+        const i18n = {
+            desc: {
+                EN: "Your complaint is being evaluated for routing to the appropriate authority.",
+                HI: "आपकी शिकायत उचित प्राधिकरण को रूट करने के लिए मूल्यांकन की जा रही है।"
+            }
+        };
+
+        if (!complaint) {
+            document.getElementById('noComplaint').classList.remove('hidden');
+        } else {
+            document.getElementById('app').classList.remove('hidden');
+
+            document.getElementById('displayId').textContent = complaint.complaintId;
+
+            // Status Badge
+            const badge = document.getElementById('statusBadge');
+            if (complaint.status === 'processing') {
+                badge.textContent = '● PROCESSING';
+                badge.classList.add('border-[#FFA586]', 'peach-text');
+            } else if (complaint.status === 'sent') {
+                badge.textContent = '● SENT TO NGO';
+                badge.classList.add('border-[#B51A2B]', 'text-[#B51A2B]');
+            } else {
+                badge.textContent = '● RESOLVED';
+                badge.classList.add('border-green-500', 'text-green-500');
+            }
+
+            // Dates
+            const submittedAt = new Date(complaint.submittedAt);
+            const timeOptions = { hour: '2-digit', minute: '2-digit' };
+            const dateOptions = { day: 'numeric', month: 'short' };
+            
+            const step1TimeStr = `${submittedAt.toLocaleDateString('en-IN', dateOptions)}, ${submittedAt.toLocaleTimeString('en-IN', timeOptions)}`;
+            document.getElementById('step1Time').textContent = step1TimeStr;
+
+            // Step 2 (+30 mins)
+            const step2Time = new Date(submittedAt.getTime() + 30 * 60000);
+            const step2TimeStr = `${step2Time.toLocaleDateString('en-IN', dateOptions)}, ${step2Time.toLocaleTimeString('en-IN', timeOptions)}`;
+            document.getElementById('step2Time').textContent = step2TimeStr;
+
+            document.getElementById('step2Desc').textContent = i18n.desc[lang] || i18n.desc.EN;
+
+            // Step 3
+            document.getElementById('step3Sub').textContent = `Assigned to ${complaint.ngoName}`;
+
+            // Updates Feed
+            document.getElementById('update1NGO').textContent = complaint.ngoName;
+            
+            const update1Time = new Date(submittedAt.getTime() + 45 * 60000);
+            document.getElementById('update1Time').textContent = update1Time.toLocaleTimeString('en-IN', timeOptions);
+            document.getElementById('update1Body').textContent = `${complaint.ngoName} has received your complaint file. A field officer will be assigned shortly.`;
+
+            // Update Card 2 — dynamic timestamp (+2 hours from submission)
+            const update2Time = new Date(submittedAt.getTime() + 2 * 60 * 60000);
+            document.getElementById('update2Time').textContent =
+                update2Time.toLocaleTimeString('en-IN', timeOptions);
+
+            // Contact Support
+            document.getElementById('contactSupportBtn').addEventListener('click', () => {
+                const subject = encodeURIComponent(`ThreadGuard Support Request: ${complaint.complaintId}`);
+                const body = encodeURIComponent(`Case ID: ${complaint.complaintId}\nComplaint Type: ${complaint.type}\nLocation: ${complaint.district}, ${complaint.state}\n\nPlease describe your issue below:\n\n`);
+                window.location.href = `mailto:support@threadguard.in?subject=${subject}&body=${body}`;
+            });
+        }
+    </script>
+</body>
+</html>

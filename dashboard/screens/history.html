@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint History - ThreadGuard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <style>
+        body {
+            background-color: #1B1E2F;
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-card {
+            background-color: #242F49;
+            border: 1px solid #384358;
+        }
+        .peach-text {
+            color: #FFA586;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-start justify-center p-4 pt-10">
+    <div id="app" class="w-full max-w-[480px] flex flex-col gap-4">
+        <!-- Top Bar -->
+        <div class="flex justify-between items-center pb-4 border-b border-[#384358]">
+            <button onclick="window.location.href='file_a_complaint_2.html'" class="material-symbols-outlined text-white">arrow_back</button>
+            <div class="text-center">
+                <h1 class="text-base font-bold text-white">Complaint History</h1>
+                <p class="text-[11px] peach-text">शिकायत इतिहास</p>
+            </div>
+            <span class="material-symbols-outlined text-slate-400 opacity-0">more_vert</span>
+        </div>
+
+        <div id="historyContainer" class="flex flex-col gap-3">
+            <!-- Dynamic Content Injected Here -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden flex-col items-center justify-center py-10 gap-3 text-center">
+            <span class="material-symbols-outlined text-4xl text-slate-500">history_toggle_off</span>
+            <p class="text-sm text-slate-400">No complaints filed yet.</p>
+            <button onclick="window.location.href='file_a_complaint_2.html'" class="mt-2 bg-[#B51A2B] hover:bg-[#941522] text-white font-semibold py-2 px-6 rounded-lg text-sm transition-colors">
+                File a Complaint
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const historyData = JSON.parse(localStorage.getItem('tg_history') || '[]');
+            const container = document.getElementById('historyContainer');
+            const emptyState = document.getElementById('emptyState');
+
+            if (historyData.length === 0) {
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                return;
+            }
+
+            historyData.forEach(complaint => {
+                const date = new Date(complaint.submittedAt);
+                const dateStr = date.toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'});
+                
+                let badgeClass = 'border-[#FFA586] peach-text';
+                let badgeText = 'PROCESSING';
+                
+                if (complaint.status === 'sent') {
+                    badgeClass = 'border-[#B51A2B] text-[#B51A2B]';
+                    badgeText = 'SENT TO NGO';
+                } else if (complaint.status === 'resolved') {
+                    badgeClass = 'border-green-500 text-green-500';
+                    badgeText = 'RESOLVED';
+                }
+
+                const card = document.createElement('div');
+                card.className = 'glass-card rounded-xl p-4 flex flex-col gap-3 cursor-pointer transition hover:bg-slate-800';
+                card.onclick = () => {
+                    // Update tg_complaint to the clicked one, so complaint_status displays it
+                    localStorage.setItem('tg_complaint', JSON.stringify(complaint));
+                    window.location.href = 'complaint_status.html';
+                };
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs text-slate-400 mb-1">${dateStr}</p>
+                            <h3 class="text-base font-semibold text-white">${complaint.type}</h3>
+                            <p class="text-xs text-slate-400 mt-1">${complaint.district}, ${complaint.state}</p>
+                        </div>
+                        <div class="text-[9px] font-bold px-2 py-1 rounded-full border uppercase tracking-wider ${badgeClass}">
+                            ${badgeText}
+                        </div>
+                    </div>
+                    <div class="bg-[#1B1E2F] rounded p-2 flex justify-between items-center">
+                        <span class="text-xs font-mono text-slate-300">${complaint.complaintId}</span>
+                        <span class="material-symbols-outlined text-slate-400 text-sm">chevron_right</span>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        });
+    </script>
+</body>
+</html>
