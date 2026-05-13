@@ -1,63 +1,38 @@
 <div align="center">
 
+```
+╔╦╗╦ ╦╦═╗╔═╗╔═╗╔╦╗╔═╗╦ ╦╔═╗╦═╗╔╦╗
+ ║ ╠═╣╠╦╝║╣ ╠═╣ ║║║ ╦║ ║╠═╣╠╦╝ ║║
+ ╩ ╩ ╩╩╚═╚═╝╩ ╩═╩╝╚═╝╚═╝╩ ╩╩╚══╩╝
+```
+
 # 🧵 ThreadGuard
+### AI-Powered Labour Rights Protection for Informal Workers
 
-### AI Agent for Garment Worker Rights
-
-*Kyunki sirf bolna kaafi hona chahiye.*
-*(Because just speaking should be enough.)*
-
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.136-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![Gradio](https://img.shields.io/badge/Gradio-6.x-FF7C00?style=flat-square&logo=gradio&logoColor=white)](https://gradio.app)
-[![Whisper](https://img.shields.io/badge/Whisper-large--v3-412991?style=flat-square&logo=openai&logoColor=white)](https://openai.com/research/whisper)
-[![HuggingFace](https://img.shields.io/badge/HuggingFace-BART--MNLI-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co)
+[![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.135-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![SQLite](https://img.shields.io/badge/SQLite-Complaints_DB-003B57?style=flat-square&logo=sqlite&logoColor=white)](https://sqlite.org)
+[![Whisper](https://img.shields.io/badge/Whisper-medium%2Flarge--v3-412991?style=flat-square&logo=openai&logoColor=white)](https://openai.com/research/whisper)
+[![BART-MNLI](https://img.shields.io/badge/HuggingFace-BART--MNLI-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/facebook/bart-large-mnli)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)](LICENSE)
+[![Demo Ready](https://img.shields.io/badge/Demo-Ready-FF6B35?style=flat-square)]()
 
 ---
 
-**ThreadGuard** is an autonomous AI agent that listens to garment workers in their native language (Hindi, Tamil, Kannada), detects labour rights violations from their voice or text input, and automatically files anonymous complaints to the relevant authorities — **with zero friction and zero personal data stored.**
-
-> Built for the Zylon Labs Hackathon | Team of 4 | 4 Weeks
+> **ThreadGuard** listens to garment workers in their own language, detects labour rights violations, and automatically files anonymous complaints to the right authority — with zero forms, zero friction, and zero personal data stored.
+>
+> *Kyunki sirf bolna kaafi hona chahiye — Because just speaking should be enough.*
 
 </div>
 
 ---
 
-## 📋 Table of Contents
-
-- [The Problem](#-the-problem)
-- [System Architecture](#-system-architecture)
-- [Features](#-features)
-- [Tech Stack](#-tech-stack)
-- [Project Structure](#-project-structure)
-- [Getting Started](#-getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-  - [Running the Backend](#running-the-backend)
-  - [Running the Dashboard](#running-the-dashboard)
-- [API Reference](#-api-reference)
-- [Violation Categories](#-violation-categories)
-- [Privacy & Security](#-privacy--security)
-- [Demo Script](#-demo-script)
-- [Roadmap & Progress](#-roadmap--progress)
-- [FAQ](#-faq)
-- [Team](#-team)
-
----
-
 ## 🔴 The Problem
 
-India has **51 million garment workers** — mostly women, many illiterate, most unaware of their legal rights. Labour violations are rampant:
-
-- Wages withheld for days or weeks
-- 14-hour shifts with no overtime pay
-- Supervisors using verbal abuse and threats
-- No written contracts
-- Illegal salary deductions (PF, fines)
+India has **51 million garment workers** — mostly women, many illiterate, most unaware of their legal rights.
 
 Existing complaint systems require workers to:
-1. Know which authority to contact
+1. Know *which* authority to contact
 2. Travel to a government office
 3. Fill out forms in a language they may not read
 4. Risk their job by being identifiable
@@ -66,100 +41,316 @@ Existing complaint systems require workers to:
 
 ---
 
-## 🏗️ System Architecture
+## 🎯 What It Does
+
+A worker speaks or types about their problem — in Hindi, Tamil, Bengali, or English. ThreadGuard's AI pipeline automatically **classifies the violation**, **strips all personal data**, **routes the complaint** to the correct NGO and Labour Department, and **generates a bilingual formal complaint** — all in under 10 seconds. The worker receives only a private Case ID like `TG-A3F1C9B2`.
+
+---
+
+## ✨ Key Features
+
+| Feature | Detail |
+|---------|--------|
+| 🎤 **Voice Filing** | Mic or file upload — Hindi, Tamil, Bengali, English |
+| 🤖 **AI Violation Classifier** | `facebook/bart-large-mnli` zero-shot, 5 categories |
+| 🔊 **Whisper STT** | OpenAI Whisper medium/large-v3, auto-language detection |
+| 🗺️ **Smart NGO Routing** | 16 cities × 12 states × 5 violation types |
+| 📜 **Law Citation** | Auto-cites Payment of Wages Act, Factories Act, IPC etc. |
+| 🕵️ **PII Anonymization** | Phone, Aadhaar, email, GPS stripped before any storage |
+| 📊 **Complaint Dashboard** | HTML/JS dashboard — case map, history, status tracker |
+| 🏛️ **SAMADHAN Deep Links** | Direct links to state labour portal per complaint |
+| 🌐 **Multilingual UI** | EN / HI / BN / TA with live switcher |
+| 💾 **SQLite Persistence** | Complaints + audit log, WAL mode, idempotent writes |
+| 🔐 **OTP Auth** | Mock OTP login (1234), JWT token, demo-safe |
+
+---
+
+## 🏗️ Architecture
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                     WORKER INPUT LAYER                          │
-│          Voice Note / WhatsApp / Text / Microphone              │
-└───────────────────────────┬─────────────────────────────────────┘
-                            │
-                            ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                    AI PROCESSING LAYER                          │
-│                                                                 │
-│   ┌─────────────┐    ┌──────────────────┐    ┌──────────────┐  │
-│   │   Whisper   │───▶│   BART-MNLI      │───▶│   Evidence   │  │
-│   │  STT (ASR)  │    │  Zero-Shot NLP   │    │  Extractor   │  │
-│   │             │    │  Classifier      │    │  (Regex+NLP) │  │
-│   └─────────────┘    └──────────────────┘    └──────────────┘  │
-└───────────────────────────┬─────────────────────────────────────┘
-                            │
-                            ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                  AUTONOMOUS AGENT LAYER                         │
-│                                                                 │
-│   ┌──────────────┐    ┌─────────────┐    ┌───────────────────┐ │
-│   │  Confidence  │───▶│  Anonymizer │───▶│ Complaint Drafter │ │
-│   │  Gate        │    │  (PII Strip)│    │  (EN + HI)        │ │
-│   └──────────────┘    └─────────────┘    └───────────────────┘ │
-│                              │                                  │
-│                              ▼                                  │
-│                    ┌──────────────────┐                         │
-│                    │   Router         │                         │
-│                    │ NGO / Labour Dept│                         │
-│                    └──────────────────┘                         │
-└───────────────────────────┬─────────────────────────────────────┘
-                            │
-                            ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                      OUTPUT LAYER                               │
-│                                                                 │
-│   Worker gets Case ID  │  NGO Dashboard  │  Labour Dept Alert  │
-│      TG-A3F1C9B2       │    (Gradio)     │    (Email/Webhook)  │
-└─────────────────────────────────────────────────────────────────┘
+Worker App (HTML/JS — dashboard/screens/)
+         │
+         │  multipart/form-data or JSON
+         ▼
+┌─────────────────────────────────────────────┐
+│         FastAPI Backend  (port 8000)         │
+│                                              │
+│  GET  /                  ← health check      │
+│  GET  /api/warmup        ← model readiness   │
+│                                              │
+│  POST /api/agent/route   ← complaint intake  │
+│       │  RouteComplaintRequest               │
+│       └─ insert_complaint() → SQLite         │
+│                                              │
+│  POST /api/agent/process/text  ← AI pipeline │
+│       │  text + district                     │
+│       ├─ BART-MNLI Classifier                │
+│       ├─ Confidence Gate (≥75%)              │
+│       ├─ PII Anonymizer                      │
+│       ├─ Complaint Drafter (EN + HI)         │
+│       ├─ NGO Router (ngo_dataset.json)       │
+│       └─ Mock Alert Sender                   │
+│                                              │
+│  POST /api/agent/process/voice ← STT + AI   │
+│       │  audio file (≤10MB, ≤120s)           │
+│       ├─ Whisper STT (medium/large-v3)       │
+│       └─ → same pipeline as /text            │
+│                                              │
+│  POST /api/transcribe    ← standalone STT    │
+│  POST /api/analyze       ← standalone NLP    │
+│  GET  /api/complaints/{case_id} ← status     │
+│                                              │
+│  POST /api/auth/login                        │
+│  POST /api/auth/register                     │
+│  POST /api/auth/send_otp                     │
+│  POST /api/auth/verify_otp                   │
+│  GET  /api/auth/me                           │
+│                                              │
+│  SQLite: backend/app/complaints.db           │
+│    ├── complaints (12 fields)                │
+│    └── audit_log (event trail)               │
+└─────────────────────────────────────────────┘
+         │
+         ▼
+NGO Directory (data/ngo_dataset.json)
+  12 states × 16 cities × 5 violation types
+  + Labour Dept portal + SAMADHAN URLs
 ```
 
 ---
 
-## ✨ Features
+## 🚨 Violation Categories
 
-### 🎙️ Voice Pipeline (Phase 1)
-- Accepts audio in **Hindi, Tamil, Kannada, English**
-- Powered by **OpenAI Whisper** (large-v3) for transcription
-- Handles format conversion: `.mp3`, `.ogg`, `.m4a`, `.wav`
-- Works via microphone or file upload
+| Code | Category | Law Cited | Trigger Phrases |
+|------|----------|-----------|-----------------|
+| `WAGE_THEFT` | Unpaid / Underpaid Wages | Payment of Wages Act 1936, Minimum Wages Act 1948 | *"paise nahi mile", "3 months salary"* |
+| `CHILD_LABOUR` | Underage Workers | Child Labour Act 1986, Section 3 | *"child working", "baccha kaam kar raha"* |
+| `SAFETY_HAZARD` | Dangerous Conditions | Factories Act 1948, Section 7A | *"no safety gear", "machine broke"* |
+| `VERBAL_ABUSE` | Harassment / Threats | IPC Section 504 | *"gaali di", "dhamki", "supervisor shouting"* |
+| `WRONGFUL_DISMISSAL` | Illegal Termination | Industrial Disputes Act 1947, Section 25F | *"fired without notice", "naukri gayi"* |
 
-### 🧠 NLP Violation Classifier (Phase 2)
-- Zero-shot classification using **`facebook/bart-large-mnli`**
-- Detects **5 violation categories** with natural language descriptions
-- Two-tier confidence thresholds (65% / 82%)
-- Multilingual regex evidence extraction (Hindi + English cues)
+### Agent Decision Gate
+```
+confidence ≥ 75%  →  COMPLAINT_FILED   → route to NGO + Labour Dept
+confidence < 75%  →  NO_COMPLAINT_FILED → ask worker to describe more
+```
 
-### 🤖 Autonomous Agent (Phase 3)
-- Deterministic decision pipeline — no LLM runtime costs
-- Auto-generates **bilingual complaints** (English + Hindi)
-- Routes to Labour Department and/or NGO based on severity
-- **Strict confidence gates** — never files below 65% confidence
+---
 
-### 🛡️ Privacy by Design
-- Zero PII stored at any point
-- Phone, Aadhaar, email, GPS coordinates stripped before storage
-- Worker receives only an anonymous **Case ID** (`TG-XXXX`)
-- Compliant with India's **DPDP Act 2023**
+## 🗺️ Coverage
 
-### 📊 Gradio NGO Dashboard (Phase 4)
-- **6-tab interface** with dark theme (includes live Alert Log)
-- KPI cards, Plotly violation charts, Folium India case map (20 districts)
-- Filterable case list and bilingual complaint preview
-- Integrated worker submission interface
+**12 States:** Delhi · Maharashtra · Gujarat · Uttar Pradesh · Punjab ·
+Tamil Nadu · Rajasthan · West Bengal · Karnataka · Telangana · Jharkhand · Haryana
+
+**16 NGO Cities:** Delhi · Mumbai · Surat · Ludhiana · Ahmedabad · Moradabad ·
+Tirupur · Kanpur · Jaipur · Hyderabad · Chennai · Kolkata · Lucknow ·
+Bangalore · Jamshedpur · Rajkot
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+| Tool | Version | Install |
+|------|---------|---------|
+| Python | 3.12+ | [python.org](https://python.org) |
+| Node.js | 18+ | [nodejs.org](https://nodejs.org) |
+| ffmpeg | Any | `winget install ffmpeg` / `brew install ffmpeg` |
+| Git | Any | [git-scm.com](https://git-scm.com) |
+
+### Installation
+
+```bash
+# 1. Clone
+git clone https://github.com/Arpitjain1903/Theradgard.git
+cd Theradgard
+
+# 2. Create venv inside backend/
+cd backend
+python -m venv venv
+
+# 3. Activate venv
+# Windows:
+venv\Scripts\activate
+# Mac/Linux:
+source venv/bin/activate
+
+# 4. Install dependencies
+pip install -r requirements.txt
+```
+
+### Start the Backend
+
+**Windows — easiest way (double-click):**
+```
+start_backend.bat
+```
+
+**Mac/Linux:**
+```bash
+chmod +x start_backend.sh
+./start_backend.sh
+```
+
+**Manual (always use venv Python):**
+```bash
+# Windows:
+backend\venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+
+# Mac/Linux:
+./backend/venv/bin/python -m uvicorn app.main:app --reload --port 8000
+```
+
+> ⚠️ **Critical:** Always launch with `venv\Scripts\python.exe`, NOT system `python`. The system Python lacks `whisper` and will fail to start.
+
+### Open the App
+
+```
+Open dashboard/screens/file_a_complaint_2.html in your browser
+```
+
+| URL | Purpose |
+|-----|---------|
+| `http://localhost:8000` | Backend health check |
+| `http://localhost:8000/docs` | Interactive API (Swagger UI) |
+| `http://localhost:8000/api/warmup` | Model readiness probe |
+| `dashboard/screens/file_a_complaint_2.html` | Worker complaint form |
+| `dashboard/screens/complaint_status.html` | Case tracking |
+| `dashboard/screens/history.html` | Complaint history |
+| `dashboard/screens/confirmation.html` | Submission confirmation |
+
+---
+
+## 📡 API Reference
+
+### `GET /`
+```json
+{ "status": "ok", "service": "ThreadGuard API" }
+```
+
+### `POST /api/agent/route`
+Intake a pre-routed complaint from the frontend form. Persists to SQLite.
+
+```json
+{
+  "complaintId": "TG-2025-ABC",
+  "type": "wage_theft",
+  "severity": "High",
+  "state": "Maharashtra",
+  "district": "Mumbai",
+  "ngoName": "CITU Maharashtra",
+  "deptName": "Maharashtra Labour Dept",
+  "lawReference": "Payment of Wages Act 1936",
+  "submittedAt": "2025-01-01T10:00:00Z"
+}
+```
+**Response:** `{ "status": "received", "case_id": "TG-2025-ABC" }`
+
+### `POST /api/agent/process/text`
+Full AI pipeline from raw text.
+
+```json
+{ "text": "My employer hasn't paid me for 3 months", "district": "Mumbai" }
+```
+**Response:** Full complaint object with `case_id`, `violation_type`, `severity`, `routes`, bilingual `complaint_draft`, and `worker_message`.
+
+### `POST /api/agent/process/voice`
+Full pipeline from audio file.
+
+- **Form fields:** `file` (audio), `district` (string)
+- **Guards:** ≤10 MB, ≤120 seconds
+- **Response:** Same as `/text` + `transcript`, `language_detected`, `model_used`
+
+### `GET /api/complaints/{case_id}`
+Look up a complaint by Case ID (used by status tracker).
+
+### `GET /api/warmup`
+Returns readiness of Whisper and BART-MNLI models:
+```json
+{
+  "status": "ready",
+  "models": { "whisper": {"ready": true}, "bart_mnli": {"ready": true} }
+}
+```
+
+---
+
+## 🗄️ Database Schema
+
+File: `backend/app/complaints.db` (auto-created on first run)
+
+```sql
+CREATE TABLE complaints (
+    case_id       TEXT PRIMARY KEY,   -- TG-XXXXXXXX
+    type          TEXT NOT NULL,      -- wage_theft, child_labour, etc.
+    description   TEXT,
+    severity      TEXT NOT NULL,      -- Low/Medium/High/Critical
+    state         TEXT NOT NULL,
+    district      TEXT DEFAULT '',
+    pincode       TEXT DEFAULT '',
+    ngo_name      TEXT,
+    ngo_email     TEXT,
+    dept_name     TEXT,
+    dept_phone    TEXT,
+    dept_samadhan TEXT,               -- SAMADHAN portal URL
+    law_reference TEXT,
+    lang          TEXT DEFAULT 'EN',
+    submitted_at  TEXT NOT NULL,
+    status        TEXT DEFAULT 'processing',
+    created_at    TEXT NOT NULL
+);
+
+CREATE TABLE audit_log (
+    id       INTEGER PRIMARY KEY AUTOINCREMENT,
+    case_id  TEXT NOT NULL,
+    event    TEXT NOT NULL,           -- RECEIVED, STATUS→RESOLVED, etc.
+    detail   TEXT,
+    ts       TEXT NOT NULL
+);
+```
+
+---
+
+## 🔒 Privacy & Security
+
+> **Core principle: No worker PII is ever stored.**
+
+| Data | What Happens |
+|------|-------------|
+| Audio file | Transcribed in RAM, deleted immediately after |
+| Worker name | Stripped by anonymizer → `[NAME_REDACTED]` |
+| Phone number | Stripped → `[PHONE_REDACTED]` |
+| Aadhaar | Stripped → `[AADHAAR_REDACTED]` |
+| Email | Stripped → `[EMAIL_REDACTED]` |
+| GPS location | Stripped → `[LOCATION_REDACTED]` |
+| District | Only district-level stored, never GPS |
+| Case ID | UUID-based — untraceable to individual |
+| Complaint | Filed anonymously, flagged for NGO review |
+
+- **Confidence gate:** Never files below 75% confidence
+- **Human-in-the-loop:** All AI-generated drafts require NGO caseworker approval before official submission
+- **DPDP Act 2023 compliant** — minimal data, no cross-border transfer
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Layer | Technology | Cost |
-|-------|-----------|------|
-| Speech-to-Text | OpenAI Whisper (medium/large-v3) | Free (local) |
-| NLP Classifier | `facebook/bart-large-mnli` | Free (HuggingFace) |
-| Agent Orchestration | Custom deterministic pipeline | Free |
-| Backend API | FastAPI + Uvicorn | Free |
-| Evidence Extraction | Python `re` + `python-dateutil` | Free |
-| Dashboard | Gradio 6.x + Plotly + Folium | Free |
-| Maps | Folium + OpenStreetMap (CartoDB Dark) | Free |
-| Audio Conversion | pydub + ffmpeg | Free |
-| Testing | pytest | Free |
-| **Total cost** | | **₹0** |
+| Layer | Technology | Version |
+|-------|-----------|---------|
+| Web Framework | FastAPI + Uvicorn | 0.135 / 0.41 |
+| Data Validation | Pydantic | 2.11 |
+| Speech-to-Text | OpenAI Whisper | 20240930 |
+| Violation Classifier | `facebook/bart-large-mnli` | via Transformers 5.4 |
+| ML Framework | PyTorch | 2.7 |
+| Audio Conversion | pydub + ffmpeg | 0.25 |
+| NLP / PII Stripping | spaCy + regex | 3.8 |
+| Database | SQLite (WAL mode) | stdlib |
+| HTTP Client | httpx | 0.29 |
+| Auth | PyJWT + mock OTP | 2.12 |
+| Frontend | Vanilla HTML / CSS / JS | — |
+| Testing | pytest | 9.0 |
+| **Total cloud cost** | | **₹0** |
 
 ---
 
@@ -167,374 +358,123 @@ Existing complaint systems require workers to:
 
 ```
 threadguard/
-│
-├── backend/                      # FastAPI backend + AI pipeline
+├── backend/
 │   ├── app/
-│   │   ├── main.py               # FastAPI app, CORS, router registration
+│   │   ├── main.py                   # FastAPI app + lifespan + CORS
+│   │   ├── db.py                     # SQLite layer (complaints + audit_log)
 │   │   ├── routes/
-│   │   │   ├── transcribe.py     # POST /api/transcribe
-│   │   │   ├── analyze.py        # POST /api/analyze
-│   │   │   └── agent.py          # POST /api/agent/process/text|voice
+│   │   │   ├── agent.py              # /api/agent/* endpoints
+│   │   │   ├── transcribe.py         # /api/transcribe
+│   │   │   ├── analyze.py            # /api/analyze
+│   │   │   └── auth.py               # /api/auth/* (OTP login)
 │   │   ├── services/
-│   │   │   ├── whisper_service.py    # Whisper STT integration
+│   │   │   ├── whisper_service.py    # Whisper STT (GPU auto-select)
 │   │   │   ├── classifier_service.py # BART-MNLI zero-shot classifier
-│   │   │   ├── evidence_extractor.py # Regex evidence mining
-│   │   │   ├── anonymizer.py         # UUID case IDs + PII stripping
+│   │   │   ├── agent_service.py      # Pipeline orchestrator
+│   │   │   ├── anonymizer.py         # Case ID + PII stripping
 │   │   │   ├── complaint_drafter.py  # Bilingual complaint generator
-│   │   │   ├── agent_tools.py        # route_complaint + send_alert
-│   │   │   └── agent_service.py      # Full pipeline orchestrator
+│   │   │   └── agent_tools.py        # route_complaint + send_alert
 │   │   └── utils/
 │   │       └── audio_converter.py    # pydub format conversion
 │   ├── tests/
-│   │   ├── test_transcribe.py    # Phase 1 tests
-│   │   ├── test_classifier.py    # Phase 2 tests
-│   │   ├── test_agent.py         # Phase 3 tests
-│   │   └── test_integration.py   # Full pipeline end-to-end tests
-│   └── requirements.txt
+│   ├── requirements.txt
+│   └── venv/                         # Virtual environment (not committed)
 │
-├── dashboard/                    # Gradio NGO dashboard
-│   ├── app.py                    # 6-tab Gradio application
-│   ├── data_loader.py            # Synthetic case enrichment
-│   └── requirements.txt
+├── dashboard/
+│   └── screens/
+│       ├── file_a_complaint_2.html   # Worker complaint form (NGO_DATA embedded)
+│       ├── confirmation.html          # Submission confirmation + severity badge
+│       ├── complaint_status.html     # Live case tracker
+│       └── history.html              # Complaint history
 │
 ├── data/
-│   ├── synthetic_demo_cases.json # 48 pre-labelled demo cases
-│   └── mock_email_log.jsonl      # Runtime log of dispatched alerts
+│   └── ngo_dataset.json              # 12 states, 16 cities, 5 violation types
 │
-├── worker-app/                   # (Optional) standalone worker HTML
-├── docs/                         # Architecture diagrams, pitch deck
-└── .gsd/                         # GSD project management files
-    ├── SPEC.md
-    └── ROADMAP.md
+├── start_backend.bat                 # Windows one-click launcher
+├── start_backend.sh                  # Mac/Linux one-click launcher
+└── docs/                             # Architecture diagrams, pitch deck
 ```
 
 ---
 
-## 🚀 Getting Started
+## 🎬 Demo Script (3 Minutes)
 
-### Prerequisites
-
-| Requirement | Version |
-|-------------|---------|
-| Python | 3.10+ |
-| pip | Latest |
-| ffmpeg | Any (for audio conversion) |
-| Git | Any |
-
-> **ffmpeg install:** `winget install ffmpeg` (Windows) or `brew install ffmpeg` (macOS)
-
-### Installation
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/your-org/threadguard.git
-cd threadguard
-
-# 2. Create and activate virtual environment
-python -m venv backend/venv
-
-# Windows
-backend\venv\Scripts\Activate.ps1
-
-# macOS / Linux
-source backend/venv/bin/activate
-
-# 3. Install all dependencies
-pip install -r backend/requirements.txt
+### Pre-demo Setup
+```
+1. Run:  start_backend.bat  (or start_backend.sh)
+2. Wait: ~10s for "✅ ThreadGuard: Model warmed up"
+3. Open: dashboard/screens/file_a_complaint_2.html
 ```
 
-### Running the Backend
+### Live Demo Flow
 
-```bash
-# Activate venv first (see above), then:
-cd backend
-uvicorn app.main:app --reload --port 8000
+```
+[0:00]  "51 million garment workers. No voice. No recourse."
+[0:20]  Open Worker Form → Select "Wage Theft"
+[0:35]  Type: "My employer has not paid me for 3 months"
+        OR record voice note in Hindi
+[0:50]  Select State: Maharashtra → City: Mumbai
+[1:00]  Submit → Show API response: TG-XXXXXXXX
+[1:15]  Show auto-generated bilingual complaint (EN + HI)
+[1:30]  Show routing: CITU Maharashtra + Maharashtra Labour Dept
+[1:45]  Open confirmation.html → Show SAMADHAN portal deep-link
+[2:00]  "Zero personal data stored. Zero risk to the worker."
+[2:15]  Open /docs → Show live Swagger UI
+[2:30]  "One voice note. One Case ID. One step closer to justice."
 ```
 
-The API will be available at:
-- **Base URL:** `http://localhost:8000`
-- **Swagger UI:** `http://localhost:8000/docs`
-- **ReDoc:** `http://localhost:8000/redoc`
-
-### Running the Dashboard
-
-Open a **second terminal** with the venv activated:
-
-```bash
-# From the project root
-python dashboard/app.py
+### Demo Test Input
+```
+Hindi:   "Mujhe teen mahine se tankhwah nahi mili. Supervisor dhamki de raha hai."
+English: "My employer has not paid my wages for 3 months and threatened me."
 ```
 
-The Gradio dashboard will launch at:
-- **Dashboard:** `http://localhost:7860`
+---
 
-> ⚠️ Start the **backend first**, then the dashboard — the Submit Case tab calls the backend API.
-
-### Running Tests
+## 🧪 Running Tests
 
 ```bash
 cd backend
+# Activate venv first
+venv\Scripts\activate   # Windows
+source venv/bin/activate  # Mac/Linux
+
 python -m pytest tests/ -v
 ```
-
-Expected output:
-```
-34 passed in ~30s
-```
-
----
-
-## 📡 API Reference
-
-All endpoints are prefixed with `/api`. The full interactive spec is at `/docs`.
-
-### `GET /`
-Health check.
-```json
-{ "status": "ok", "service": "ThreadGuard API" }
-```
-
----
-
-### `POST /api/transcribe`
-Transcribe an audio file.
-
-**Request:** `multipart/form-data`
-| Field | Type | Description |
-|-------|------|-------------|
-| `file` | File | Audio file (wav, mp3, ogg, m4a) |
-
-**Response:**
-```json
-{
-  "text": "Mujhe is hafte 3 din ke paise nahi mile",
-  "language": "hi"
-}
-```
-
----
-
-### `POST /api/analyze`
-Classify a transcript for labour violations.
-
-**Request:** `application/json`
-```json
-{
-  "transcript": "Supervisor ne kaha sign karo warna naukri jaayegi",
-  "language": "hi"
-}
-```
-
-**Response:**
-```json
-{
-  "violation_detected": true,
-  "category": "WAGE_THEFT",
-  "confidence": 0.91,
-  "evidence": {
-    "amount_mentioned": "3 din ke paise",
-    "date_mentioned": "is hafte",
-    "threat_detected": true,
-    "supervisor_mentioned": true,
-    "quote": "Supervisor ne kaha sign karo warna naukri jaayegi"
-  },
-  "severity": "HIGH"
-}
-```
-
----
-
-### `POST /api/agent/process/text`
-Full pipeline from text input.
-
-**Request:** `application/json`
-```json
-{
-  "text": "Mujhe is hafte overtime ke paise nahi mile, supervisor ne dhamki di",
-  "district": "Bengaluru Urban"
-}
-```
-
-**Response (complaint filed):**
-```json
-{
-  "action_taken": "COMPLAINT_FILED",
-  "case_id": "TG-A3F1C9B2",
-  "violation_type": "WAGE_THEFT",
-  "severity": "HIGH",
-  "routes": ["LABOUR_DEPT", "NGO"],
-  "complaint_draft": {
-    "subject": "[TG-A3F1C9B2] Labour Complaint: Unpaid / Underpaid Wages | Severity: HIGH",
-    "english": "FORMAL LABOUR COMPLAINT...",
-    "hindi": "औपचारिक श्रम शिकायत..."
-  },
-  "worker_message": "Aapki shikayat darj kar li gayi hai. Aapka Case ID hai: TG-A3F1C9B2..."
-}
-```
-
-**Response (not filed — low confidence):**
-```json
-{
-  "action_taken": "NO_COMPLAINT_FILED",
-  "reason": "Confidence below threshold. Please describe the incident in more detail.",
-  "case_id": null
-}
-```
-
----
-
-### `POST /api/agent/process/voice`
-Full pipeline from voice audio.
-
-**Request:** `multipart/form-data`
-| Field | Type | Description |
-|-------|------|-------------|
-| `file` | File | Audio file |
-| `district` | String | Worker's district (optional) |
-
-**Response:** Same as `/api/agent/process/text`, plus:
-```json
-{
-  "transcript": "Mujhe paise nahi mile...",
-  "language_detected": "hi"
-}
-```
-
----
-
-## 🚨 Violation Categories
-
-| Code | Category | Applicable Law | Example Triggers |
-|------|----------|---------------|-----------------|
-| `WAGE_THEFT` | Unpaid / Underpaid Wages | Payment of Wages Act 1936, Minimum Wages Act 1948 | *"paise nahi mile"*, *"kam paise diye"* |
-| `FORCED_OVERTIME` | Forced Overtime Without Pay | Factories Act 1948 (Sec 51–56) | *"overtime karna pada"*, *"14 ghante kaam"* |
-| `VERBAL_ABUSE` | Verbal Abuse / Harassment | IPC Sec 503, POSH Act 2013 | *"gaali di"*, *"chillaya"*, *"dhamki"* |
-| `CONTRACT_VIOLATION` | No Written Contract | Contract Labour Act 1970 | *"kuch likha nahi"*, *"verbal only"* |
-| `ILLEGAL_DEDUCTION` | Unlawful Salary Cuts | Payment of Wages Act 1936 (Sec 7) | *"PF kata nahi"*, *"fine lagaya"* |
-
-### Agent Decision Logic
-
-```
-confidence ≥ 0.82  AND  severity == HIGH   →  Alert Labour Dept + NGO immediately
-confidence ≥ 0.65  AND  severity == MEDIUM →  Alert NGO only, flag for review
-confidence < 0.65                          →  Do NOT file, ask worker to clarify
-```
-
----
-
-## 🔒 Privacy & Security
-
-> **Core principle: No worker name, phone, or location is ever stored.**
-
-| Data | What Happens |
-|------|-------------|
-| Worker voice/audio | Transcribed in memory, audio deleted immediately |
-| Worker name (if spoken) | Stripped by anonymizer before storage |
-| Phone number | Regex-stripped → `[PHONE_REDACTED]` |
-| Aadhaar number | Regex-stripped → `[AADHAAR_REDACTED]` |
-| Email address | Regex-stripped → `[EMAIL_REDACTED]` |
-| GPS / precise location | Regex-stripped → `[LOCATION_REDACTED]` |
-| District | Only district-level stored, never GPS |
-| Case ID | UUID-based (`TG-XXXXXXXX`) — untraceable to individual |
-| Complaint | Filed anonymously under case ID only |
-
-### DPDP Act 2023 Compliance
-- **Data minimization by design** — only 6 fields stored per case
-- **No personal data collection** — minimal compliance burden
-- **Worker consent** captured via checkbox before recording
-- **AI-generated drafts** flagged for human NGO review before official submission
-
----
-
-## 🎬 Demo Script
-
-### Setup (before demo)
-```
-1. Start backend:   uvicorn app.main:app --reload
-2. Start dashboard: python dashboard/app.py
-3. Pre-load dashboard tab in browser at http://localhost:7860
-4. Have audio clip ready (see below)
-```
-
-### Demo Audio Clip (Hindi)
-> *"Mujhe is hafte overtime ke 3 din ke paise nahi mile. Supervisor ne kaha sign karo warna naukri jaayegi."*
-
-### Live Flow (3 minutes)
-
-```
-[0:00]  Open with Reema's story — 51 million workers, no voice
-[0:30]  Open Worker Interface (Submit Case tab)
-[0:45]  Play Hindi audio clip OR speak live into mic
-[1:00]  Show transcription appearing in real-time
-[1:10]  Classifier fires → "WAGE_THEFT — 94% confidence"
-[1:20]  Agent: "Filing to Labour Dept + Garment Labour Union"
-[1:30]  Show auto-drafted complaint (English + Hindi)
-[1:40]  Switch to Dashboard → new pin appears on India map
-[1:50]  Show Case ID to worker: TG-A3F1C9B2
-[2:00]  Close: "51 million workers. One voice note. Zero risk."
-```
-
----
-
-## 🗺️ Roadmap & Progress
-
-| Phase | Description | Status |
-|-------|-------------|--------|
-| **Phase 1** | Voice Pipeline (Whisper STT, multi-format) | ✅ Complete |
-| **Phase 2** | NLP Violation Classifier (BART-MNLI + Evidence Extractor) | ✅ Complete |
-| **Phase 3** | Autonomous Agent + Anonymizer + Complaint Drafter | ✅ Complete |
-| **Phase 4** | Gradio Dashboard + Worker Interface + Demo Prep | ✅ Complete |
-
-### Success Metrics
-
-| Metric | Target | Status |
-|--------|--------|--------|
-| Transcription accuracy (Hindi) | > 85% | ✅ Whisper medium/large-v3 |
-| Violation classification precision | > 80% | ✅ BART-MNLI zero-shot |
-| End-to-end pipeline time | < 10 seconds | ✅ ~3–5s (text path) |
-| Test suite | 34 tests passing | ✅ 34/34 |
-| Demo stability | 3/3 dry runs clean | ✅ Rehearsed |
-
-### Future Roadmap
-- [ ] WhatsApp Business API integration (Twilio)
-- [ ] Fine-tune Whisper on regional dialect data
-- [ ] PostgreSQL persistent case storage
-- [ ] Real email/webhook delivery to Labour Dept
-- [ ] Tamil and Kannada trigger phrase expansion
-- [ ] Worker follow-up SMS with case status
 
 ---
 
 ## ❓ FAQ
 
-**Q: What if the worker's data leaks?**
-> No personal data is stored at any point. The audio is processed in memory and immediately discarded. Only an anonymized case ID and violation category are saved. There is nothing to leak.
-
-**Q: What about false positives — wrong complaints filed?**
-> The agent only files if confidence exceeds 75% (90% for HIGH severity direct Labour Dept filing). The complaint draft is also flagged as *"AI-generated — requires NGO review"* so a human verifies before official submission.
-
-**Q: How will workers actually find this app?**
-> ThreadGuard is not a standalone consumer app. Distribution runs through existing NGO networks — Garment Labour Union, Cividep India — who already have direct worker relationships. ThreadGuard is a tool for them.
+**Q: Why does startup take ~60 seconds?**
+> BART-MNLI (~1.6 GB) loads on first start. The `/api/warmup` endpoint is called automatically — subsequent requests are instant. Use `GET /api/warmup` to check readiness.
 
 **Q: What if the worker speaks a dialect the model doesn't understand?**
-> Whisper large-v3 handles major Indian languages well. Workers can also type instead of speak. Fine-tuning on regional dialect data is on the roadmap.
+> Workers can type instead of speak. Whisper large-v3 handles major Indian languages well. Fine-tuning on regional dialect data is on the roadmap.
 
-**Q: Is this legal — filing complaints automatically?**
-> The complaint is drafted and sent to the NGO for review before official submission to the labour department. The agent does not autonomously file with the government — a human NGO caseworker presses the final submit. Human in the loop for all legal actions.
+**Q: Is filing complaints automatically legal?**
+> AI-generated drafts are flagged for NGO caseworker review before official government submission. Human-in-the-loop for all legal actions.
 
-**Q: Why Gradio instead of React?**
-> Gradio enables rapid prototyping of AI interfaces with Python only — no frontend build step, no Node.js, no deployment complexity. Ideal for a 4-week hackathon timeline where the AI pipeline is the core innovation.
+**Q: What if there's no NGO in the worker's city?**
+> The routing falls back to the state capital's NGO, then to the National Labour Helpline (1800-11-0001) if no state match exists.
+
+**Q: Why SQLite and not PostgreSQL?**
+> This is a hackathon demo. SQLite with WAL mode handles concurrent reads safely. A `get_complaint()` + `update_status()` interface abstracts storage — swapping to PostgreSQL requires only changing `db.py`.
 
 ---
 
-## 👥 Team
+## 🗺️ Roadmap
 
-| Role | Responsibility |
-|------|---------------|
-| **AI/ML Person 1** | Voice Pipeline — Whisper STT, audio conversion, multilingual support |
-| **AI/ML Person 2** | NLP Classifier — BART-MNLI, evidence extraction, threshold tuning |
-| **Backend Person** | Agent + Anonymizer — LangChain agent, PII stripping, complaint drafter |
-| **Full Stack Person** | Dashboard — Gradio UI, Folium maps, Plotly charts, demo prep |
+| Phase | Description | Status |
+|-------|-------------|--------|
+| Phase 1 | Voice Pipeline (Whisper STT, multi-format) | ✅ Complete |
+| Phase 2 | NLP Classifier (BART-MNLI + Evidence Extractor) | ✅ Complete |
+| Phase 3 | Autonomous Agent + Anonymizer + Complaint Drafter | ✅ Complete |
+| Phase 4 | HTML/JS Dashboard + Worker Form + OTP Auth | ✅ Complete |
+| Phase 5 | WhatsApp API integration (Twilio) | 🔜 Planned |
+| Phase 6 | Real email delivery (SendGrid) to Labour Dept | 🔜 Planned |
+| Phase 7 | Worker follow-up SMS with case status | 🔜 Planned |
+| Phase 8 | PostgreSQL + cloud deployment | 🔜 Planned |
 
 ---
 
@@ -549,5 +489,7 @@ MIT License — see [LICENSE](LICENSE) for details.
 **Built with ❤️ for garment workers across India.**
 
 *ThreadGuard — kyunki sirf bolna kaafi hona chahiye.*
+
+*(Because just speaking should be enough.)*
 
 </div>

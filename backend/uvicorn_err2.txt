@@ -1,0 +1,27 @@
+[Whisper] No CUDA GPU found — running on CPU. Using 'medium' model for a balance of speed/accuracy. Expect ~70–80% Hindi accuracy; for >85% set WHISPER_MODEL=large-v3 and use a GPU.
+INFO:     Started server process [18636]
+INFO:     Waiting for application startup.
+2026-05-14 00:01:40,979  INFO      app.main — [Startup] SQLite complaints.db ready.
+2026-05-14 00:01:40,980  INFO      app.main — [Startup] Pre-loading Whisper model …
+INFO:     Application startup complete.
+2026-05-14 00:01:40,981  INFO      app.services.whisper_service — [Whisper] Loading model 'medium' …
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+2026-05-14 00:02:03,995  INFO      app.services.whisper_service — [Whisper] Model 'medium' loaded on CPU.
+2026-05-14 00:02:04,009  INFO      app.main — [Startup] Whisper model ready.
+2026-05-14 00:02:04,010  INFO      app.main — [Startup] Pre-loading BART-MNLI classifier …
+2026-05-14 00:02:04,015  INFO      app.services.classifier_service — [Classifier] Loading facebook/bart-large-mnli … (this can take 30–90 s on first run)
+2026-05-14 00:02:05,402  INFO      httpx — HTTP Request: HEAD https://huggingface.co/facebook/bart-large-mnli/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-05-14 00:02:05,411  WARNING   huggingface_hub.utils._http — Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-05-14 00:02:05,552  INFO      httpx — HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/bart-large-mnli/d7645e127eaf1aefc7862fd59a17a5aa8558b8ce/config.json "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/515 [00:00<?, ?it/s]Loading weights:  40%|####      | 206/515 [00:00<00:00, 2039.09it/s]Loading weights:  86%|########5 | 441/515 [00:00<00:00, 2208.04it/s]Loading weights: 100%|##########| 515/515 [00:00<00:00, 2525.09it/s]
+2026-05-14 00:02:07,065  INFO      httpx — HTTP Request: GET https://huggingface.co/api/models/facebook/bart-large-mnli/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-05-14 00:02:07,468  INFO      httpx — HTTP Request: GET https://huggingface.co/api/models/facebook/bart-large-mnli/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-05-14 00:02:08,120  INFO      app.services.classifier_service — [Classifier] facebook/bart-large-mnli loaded and ready.
+2026-05-14 00:02:08,134  INFO      app.main — [Startup] BART-MNLI classifier ready.
+2026-05-14 00:02:08,148  INFO      app.main — [Startup] All models warm — ready for requests.
+2026-05-14 00:02:38,763  INFO      app.routes.agent — [ThreadGuard] Case TG-2025-TEST saved — wage_theft in Maharashtra (Severity: High) \u2192 NGO: Kamgar Hakka Sanstha
+2026-05-14 00:03:10,126  INFO      app.services.agent_tools — [ALERT] TG-652A6A1A \u2192 Labour Department <labour-dept@mock.threadguard.in>
+2026-05-14 00:03:10,131  INFO      app.services.agent_tools — [ALERT] TG-652A6A1A \u2192 Garment Labour Union (NGO) <cases@mock.glu-ngo.in>
+2026-05-14 00:03:47,961  INFO      app.services.agent_tools — [ALERT] TG-38003E12 \u2192 Labour Department <labour-dept@mock.threadguard.in>
+2026-05-14 00:03:47,962  INFO      app.services.agent_tools — [ALERT] TG-38003E12 \u2192 Garment Labour Union (NGO) <cases@mock.glu-ngo.in>

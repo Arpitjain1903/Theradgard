@@ -51,6 +51,25 @@ async def lifespan(app: FastAPI):
     # Background thread so uvicorn doesn't block on heavy model I/O
     t = threading.Thread(target=_preload_models, daemon=True)
     t.start()
+
+    # Self-warmup: hit /api/warmup after models begin loading so the
+    # classifier is fully initialised before the first real request.
+    import asyncio as _asyncio
+
+    async def _warmup():
+        await _asyncio.sleep(2)
+        try:
+            import httpx
+            async with httpx.AsyncClient() as client:
+                await client.post(
+                    "http://localhost:8000/api/warmup",
+                    timeout=30.0,
+                )
+            print("✅ ThreadGuard: Model warmed up")
+        except Exception as e:
+            print(f"⚠️  Warmup skipped: {e}")
+
+    _asyncio.create_task(_warmup())
     yield
     # (shutdown — nothing to clean up for in-memory models)
 

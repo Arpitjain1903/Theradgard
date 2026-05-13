@@ -1,0 +1,10 @@
+[Whisper] No CUDA GPU found — running on CPU. Using 'medium' model for a balance of speed/accuracy. Expect ~70–80% Hindi accuracy; for >85% set WHISPER_MODEL=large-v3 and use a GPU.
+INFO:     Started server process [19068]
+INFO:     Waiting for application startup.
+2026-05-14 00:00:37,837  INFO      app.main — [Startup] SQLite complaints.db ready.
+2026-05-14 00:00:37,840  INFO      app.main — [Startup] Pre-loading Whisper model …
+INFO:     Application startup complete.
+2026-05-14 00:00:37,840  INFO      app.services.whisper_service — [Whisper] Loading model 'medium' …
+ERROR:    [Errno 10048] error while attempting to bind on address ('127.0.0.1', 8000): [winerror 10048] only one usage of each socket address (protocol/network address/port) is normally permitted
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.

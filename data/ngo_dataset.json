@@ -1,0 +1,505 @@
+{
+  "ngo_directory": {
+    "wage_theft": {
+      "Delhi": {
+        "name": "AITUC Delhi",
+        "email": "contact@aituc.in",
+        "phone": "011-23747767",
+        "address": "24, Canning Lane, New Delhi - 110001"
+      },
+      "Mumbai": {
+        "name": "CITU Maharashtra",
+        "email": "citu.maharashtra@gmail.com",
+        "phone": "022-24137890",
+        "address": "Shramik Bhavan, Parel, Mumbai - 400012"
+      },
+      "Surat": {
+        "name": "Sramik Sangathana",
+        "email": "sramiksangathana@gmail.com",
+        "phone": "0261-2412345",
+        "address": "Ring Road, Surat - 395002"
+      },
+      "Ludhiana": {
+        "name": "Punjab Labour Union",
+        "email": "plu.ludhiana@gmail.com",
+        "phone": "0161-2401234",
+        "address": "GT Road, Ludhiana - 141001"
+      },
+      "Ahmedabad": {
+        "name": "Gujarat Mazdoor Sabha",
+        "email": "gms.ahmedabad@gmail.com",
+        "phone": "079-25506789",
+        "address": "Bhadra, Ahmedabad - 380001"
+      },
+      "Moradabad": {
+        "name": "Jan Sahas Foundation",
+        "email": "jansahas@jansahas.org",
+        "phone": "0591-2412233",
+        "address": "Civil Lines, Moradabad - 244001"
+      },
+      "Tirupur": {
+        "name": "Garment Labour Union",
+        "email": "glu.tirupur@gmail.com",
+        "phone": "0421-2234567",
+        "address": "Tirupur - 641601"
+      },
+      "Kanpur": {
+        "name": "Mazdoor Sahayata Kendra",
+        "email": "msk.kanpur@gmail.com",
+        "phone": "0512-2301234",
+        "address": "Gwaltoli, Kanpur - 208001"
+      },
+      "Jaipur": {
+        "name": "Rajasthan Shramik Sangh",
+        "email": "rss.jaipur@gmail.com",
+        "phone": "0141-2701234",
+        "address": "Sindhi Camp, Jaipur - 302001"
+      },
+      "Hyderabad": {
+        "name": "Telangana Labour Federation",
+        "email": "tlf.hyd@gmail.com",
+        "phone": "040-23201234",
+        "address": "Abids, Hyderabad - 500001"
+      }
+    },
+    "child_labour": {
+      "Delhi": {
+        "name": "CRY India - Delhi",
+        "email": "delhi@cry.org",
+        "phone": "011-41687000",
+        "address": "Y-20 Hauz Khas, New Delhi - 110016"
+      },
+      "Mumbai": {
+        "name": "CRY India - Mumbai",
+        "email": "mumbai@cry.org",
+        "phone": "022-23887801",
+        "address": "189 Anand Estate, Mumbai - 400011"
+      },
+      "Moradabad": {
+        "name": "Bachpan Bachao Andolan",
+        "email": "bba@bba.org.in",
+        "phone": "011-45544400",
+        "address": "Kailash Colony, New Delhi - 110048"
+      },
+      "Jaipur": {
+        "name": "Child Rights Rajasthan",
+        "email": "crr.jaipur@gmail.com",
+        "phone": "0141-2201234",
+        "address": "MI Road, Jaipur - 302001"
+      },
+      "Ahmedabad": {
+        "name": "PRATHAM Gujarat",
+        "email": "gujarat@pratham.org",
+        "phone": "079-26762200",
+        "address": "Navrangpura, Ahmedabad - 380009"
+      },
+      "Chennai": {
+        "name": "CRY India - Tamil Nadu",
+        "email": "tamilnadu@cry.org",
+        "phone": "044-28361801",
+        "address": "Teynampet, Chennai - 600018"
+      },
+      "Kolkata": {
+        "name": "Sanlaap",
+        "email": "sanlaap@sanlaap.org",
+        "phone": "033-24556789",
+        "address": "Salt Lake, Kolkata - 700064"
+      },
+      "Hyderabad": {
+        "name": "MV Foundation",
+        "email": "info@mvfindia.org",
+        "phone": "040-27667234",
+        "address": "Secunderabad - 500003"
+      },
+      "Lucknow": {
+        "name": "Bal Adhikar Manch UP",
+        "email": "bam.up@gmail.com",
+        "phone": "0522-2301234",
+        "address": "Hazratganj, Lucknow - 226001"
+      },
+      "Surat": {
+        "name": "Child Line Surat - 1098",
+        "email": "surat@childlineindia.org.in",
+        "phone": "1098",
+        "address": "Surat - 395001"
+      }
+    },
+    "safety_hazard": {
+      "Delhi": {
+        "name": "INTUC Delhi",
+        "email": "intuc.delhi@gmail.com",
+        "phone": "011-23363737",
+        "address": "20 Rouse Avenue, New Delhi - 110002"
+      },
+      "Mumbai": {
+        "name": "CITU - Safety Cell Mumbai",
+        "email": "citu.safety.mum@gmail.com",
+        "phone": "022-24930123",
+        "address": "Lalbaug, Mumbai - 400012"
+      },
+      "Surat": {
+        "name": "Textile Workers Safety Union",
+        "email": "twsu.surat@gmail.com",
+        "phone": "0261-2345678",
+        "address": "Udhna, Surat - 394210"
+      },
+      "Ludhiana": {
+        "name": "Punjab Safety Workers Forum",
+        "email": "pswf@gmail.com",
+        "phone": "0161-2500123",
+        "address": "Focal Point, Ludhiana - 141010"
+      },
+      "Ahmedabad": {
+        "name": "Occupational Health Gujarat",
+        "email": "ohg@gmail.com",
+        "phone": "079-26306789",
+        "address": "Naroda, Ahmedabad - 382330"
+      },
+      "Kanpur": {
+        "name": "UP Factory Workers Union",
+        "email": "ufwu.kanpur@gmail.com",
+        "phone": "0512-2401234",
+        "address": "Panki, Kanpur - 208020"
+      },
+      "Chennai": {
+        "name": "CITU Tamil Nadu",
+        "email": "citu.tn@gmail.com",
+        "phone": "044-25361234",
+        "address": "Park Town, Chennai - 600003"
+      },
+      "Hyderabad": {
+        "name": "Telangana Safety Workers",
+        "email": "tsw.hyd@gmail.com",
+        "phone": "040-27801234",
+        "address": "Uppal, Hyderabad - 500039"
+      },
+      "Jamshedpur": {
+        "name": "Steel Workers Safety Union",
+        "email": "swsu.jsr@gmail.com",
+        "phone": "0657-2301234",
+        "address": "Bistupur, Jamshedpur - 831001"
+      },
+      "Rajkot": {
+        "name": "Gujarat Industrial Safety Forum",
+        "email": "gisf.rajkot@gmail.com",
+        "phone": "0281-2470123",
+        "address": "150 Ft Ring Road, Rajkot - 360005"
+      }
+    },
+    "verbal_abuse": {
+      "Delhi": {
+        "name": "AITUC Delhi - Grievance Cell",
+        "email": "grievance.aituc@gmail.com",
+        "phone": "011-23747767",
+        "address": "24, Canning Lane, New Delhi - 110001"
+      },
+      "Mumbai": {
+        "name": "Garment Workers Union Mumbai",
+        "email": "gwu.mumbai@gmail.com",
+        "phone": "022-24150123",
+        "address": "Dharavi, Mumbai - 400017"
+      },
+      "Tirupur": {
+        "name": "Garment Labour Union",
+        "email": "glu.tirupur@gmail.com",
+        "phone": "0421-2234567",
+        "address": "Tirupur - 641601"
+      },
+      "Ludhiana": {
+        "name": "Hosiery Workers Federation",
+        "email": "hwf.ludhiana@gmail.com",
+        "phone": "0161-2600123",
+        "address": "Basti Jodhewal, Ludhiana - 141007"
+      },
+      "Ahmedabad": {
+        "name": "Anagha Foundation",
+        "email": "anagha.ahm@gmail.com",
+        "phone": "079-27560123",
+        "address": "Paldi, Ahmedabad - 380007"
+      },
+      "Chennai": {
+        "name": "Tamil Nadu Labour Welfare",
+        "email": "tnlw@gmail.com",
+        "phone": "044-28501234",
+        "address": "Anna Salai, Chennai - 600002"
+      },
+      "Kolkata": {
+        "name": "Paschim Banga Shramik Sena",
+        "email": "pbss.kol@gmail.com",
+        "phone": "033-22820123",
+        "address": "Shyambazar, Kolkata - 700004"
+      },
+      "Hyderabad": {
+        "name": "Telangana Workers Rights",
+        "email": "twr.hyd@gmail.com",
+        "phone": "040-23401234",
+        "address": "Himayatnagar, Hyderabad - 500029"
+      },
+      "Jaipur": {
+        "name": "Mazdoor Kisan Shakti Sangathan",
+        "email": "mkss@mkss.org",
+        "phone": "0141-2201234",
+        "address": "Bhim, Rajsamand - 305901"
+      },
+      "Surat": {
+        "name": "Surat Labour Welfare Trust",
+        "email": "slwt.surat@gmail.com",
+        "phone": "0261-2670123",
+        "address": "Adajan, Surat - 395009"
+      }
+    },
+    "wrongful_dismissal": {
+      "Delhi": {
+        "name": "AITUC Delhi",
+        "email": "contact@aituc.in",
+        "phone": "011-23747767",
+        "address": "24, Canning Lane, New Delhi - 110001"
+      },
+      "Mumbai": {
+        "name": "INTUC Maharashtra",
+        "email": "intuc.mah@gmail.com",
+        "phone": "022-23770123",
+        "address": "Nariman Point, Mumbai - 400021"
+      },
+      "Ahmedabad": {
+        "name": "Gujarat Mazdoor Sabha",
+        "email": "gms.ahmedabad@gmail.com",
+        "phone": "079-25506789",
+        "address": "Bhadra, Ahmedabad - 380001"
+      },
+      "Chennai": {
+        "name": "CITU Tamil Nadu",
+        "email": "citu.tn@gmail.com",
+        "phone": "044-25361234",
+        "address": "Park Town, Chennai - 600003"
+      },
+      "Hyderabad": {
+        "name": "Telangana Labour Federation",
+        "email": "tlf.hyd@gmail.com",
+        "phone": "040-23201234",
+        "address": "Abids, Hyderabad - 500001"
+      },
+      "Kolkata": {
+        "name": "INTTUC West Bengal",
+        "email": "inttuc.wb@gmail.com",
+        "phone": "033-22890123",
+        "address": "AJC Bose Road, Kolkata - 700016"
+      },
+      "Jaipur": {
+        "name": "Rajasthan Shramik Sangh",
+        "email": "rss.jaipur@gmail.com",
+        "phone": "0141-2701234",
+        "address": "Sindhi Camp, Jaipur - 302001"
+      },
+      "Lucknow": {
+        "name": "UP Shramik Morcha",
+        "email": "upsm.lko@gmail.com",
+        "phone": "0522-2401234",
+        "address": "Hazratganj, Lucknow - 226001"
+      },
+      "Kanpur": {
+        "name": "Mazdoor Sahayata Kendra",
+        "email": "msk.kanpur@gmail.com",
+        "phone": "0512-2301234",
+        "address": "Gwaltoli, Kanpur - 208001"
+      },
+      "Bangalore": {
+        "name": "Karnataka Labour Welfare",
+        "email": "klw.bang@gmail.com",
+        "phone": "080-22200123",
+        "address": "MG Road, Bangalore - 560001"
+      }
+    }
+  },
+  "labour_department": {
+    "Delhi": {
+      "office": "Delhi Labour Department",
+      "address": "5 Shyama Prasad Mukherji Marg, New Delhi - 110002",
+      "phone": "011-23392896",
+      "email": "labour.delhi@nic.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=DL",
+      "portal": "https://labourcis.nic.in",
+      "helpline": "1800-11-0001",
+      "acts": [
+        "Minimum Wages Act 1948",
+        "Payment of Wages Act 1936",
+        "Delhi Shops Act 1954"
+      ]
+    },
+    "Maharashtra": {
+      "office": "Maharashtra Labour Department",
+      "address": "Mantralaya, Mumbai - 400032",
+      "phone": "022-22794811",
+      "email": "commissionerlabour@maharashtra.gov.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=MH",
+      "portal": "https://mahakamgar.maharashtra.gov.in",
+      "helpline": "1800-22-6011",
+      "acts": [
+        "Maharashtra Labour Welfare Act 1953",
+        "Payment of Wages Act 1936",
+        "Factories Act 1948"
+      ]
+    },
+    "Gujarat": {
+      "office": "Gujarat Labour & Employment Department",
+      "address": "Block 5, Sachivalaya, Gandhinagar - 382010",
+      "phone": "079-23250888",
+      "email": "commlab@gujarat.gov.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=GJ",
+      "portal": "https://labour.gujarat.gov.in",
+      "helpline": "1800-233-1111",
+      "acts": [
+        "Gujarat Labour Welfare Act 1953",
+        "Minimum Wages Act 1948",
+        "Factories Act 1948"
+      ]
+    },
+    "Uttar Pradesh": {
+      "office": "UP Labour Department",
+      "address": "2 Vipin Khand, Gomti Nagar, Lucknow - 226010",
+      "phone": "0522-2308697",
+      "email": "secy_labour@up.nic.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=UP",
+      "portal": "https://uplabour.gov.in",
+      "helpline": "1800-180-5412",
+      "acts": [
+        "UP Labour Laws Amendment Act",
+        "Payment of Wages Act 1936",
+        "Child Labour Act 1986"
+      ]
+    },
+    "Punjab": {
+      "office": "Punjab Labour Department",
+      "address": "Labour Bhawan, Plot No. 5, Sector 68, SAS Nagar - 160062",
+      "phone": "0172-2214541",
+      "email": "labour@punjab.gov.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=PB",
+      "portal": "https://pblabour.gov.in",
+      "helpline": "1800-180-2120",
+      "acts": [
+        "Punjab Labour Welfare Act 1965",
+        "Factories Act 1948",
+        "Minimum Wages Act 1948"
+      ]
+    },
+    "Tamil Nadu": {
+      "office": "Tamil Nadu Labour Department",
+      "address": "DMS Complex, Chennai - 600006",
+      "phone": "044-28524869",
+      "email": "labour@tn.gov.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=TN",
+      "portal": "https://labour.tn.gov.in",
+      "helpline": "1800-425-1073",
+      "acts": [
+        "Tamil Nadu Labour Welfare Act 1994",
+        "Minimum Wages Act 1948",
+        "Factories Act 1948"
+      ]
+    },
+    "Rajasthan": {
+      "office": "Rajasthan Labour Department",
+      "address": "Shram Bhawan, Tilak Marg, Jaipur - 302005",
+      "phone": "0141-2222695",
+      "email": "labour@rajasthan.gov.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=RJ",
+      "portal": "https://labour.rajasthan.gov.in",
+      "helpline": "1800-180-6127",
+      "acts": [
+        "Rajasthan Labour Welfare Act 1987",
+        "Payment of Wages Act 1936",
+        "Minimum Wages Act 1948"
+      ]
+    },
+    "West Bengal": {
+      "office": "West Bengal Labour Department",
+      "address": "New Secretariat Building, Kolkata - 700001",
+      "phone": "033-22143526",
+      "email": "labour-wb@nic.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=WB",
+      "portal": "https://wblabour.gov.in",
+      "helpline": "1800-345-3290",
+      "acts": [
+        "West Bengal Labour Act 1980",
+        "Factories Act 1948",
+        "Minimum Wages Act 1948"
+      ]
+    },
+    "Karnataka": {
+      "office": "Karnataka Labour Department",
+      "address": "Labour Bhawan, Sheshadri Road, Bangalore - 560001",
+      "phone": "080-22353807",
+      "email": "comm_labour@karnataka.gov.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=KA",
+      "portal": "https://labour.karnataka.gov.in",
+      "helpline": "1800-425-1950",
+      "acts": [
+        "Karnataka Labour Welfare Act 1965",
+        "Factories Act 1948",
+        "Minimum Wages Act 1948"
+      ]
+    },
+    "Telangana": {
+      "office": "Telangana Labour Department",
+      "address": "Labour Department, Hyderabad - 500004",
+      "phone": "040-23450985",
+      "email": "commissionerlabour@telangana.gov.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=TS",
+      "portal": "https://labour.telangana.gov.in",
+      "helpline": "1800-599-1234",
+      "acts": [
+        "Telangana Labour Welfare Act",
+        "Factories Act 1948",
+        "Minimum Wages Act 1948"
+      ]
+    },
+    "Jharkhand": {
+      "office": "Jharkhand Labour Department",
+      "address": "Project Building, Dhurwa, Ranchi - 834004",
+      "phone": "0651-2400757",
+      "email": "labour-jhr@nic.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=JH",
+      "portal": "https://shramadhan.jharkhand.gov.in",
+      "helpline": "1800-345-6527",
+      "acts": [
+        "Factories Act 1948",
+        "Mines Act 1952",
+        "Payment of Wages Act 1936"
+      ]
+    },
+    "Haryana": {
+      "office": "Haryana Labour Department",
+      "address": "Bays 29-30, Sector 17, Chandigarh - 160017",
+      "phone": "0172-2701373",
+      "email": "labour@hry.nic.in",
+      "samadhan_url": "https://samadhan.labour.gov.in/?state=HR",
+      "portal": "https://hrylabour.gov.in",
+      "helpline": "1800-180-4818",
+      "acts": [
+        "Haryana Labour Welfare Act 1971",
+        "Factories Act 1948",
+        "Minimum Wages Act 1948"
+      ]
+    }
+  },
+  "fallback_ngo": {
+    "name": "National Labour Helpline",
+    "email": "labour.helpline@gov.in",
+    "phone": "1800-11-0001 (or 166)",
+    "note": "Central government helpline — available for all states"
+  },
+  "routing_logic": {
+    "note": "Match: violation_type → city first, then state capital, then fallback_ngo",
+    "priority": [
+      "exact_city_match",
+      "state_capital_match",
+      "fallback_ngo"
+    ],
+    "violation_to_law": {
+      "wage_theft": "Payment of Wages Act 1936, Section 15 — Authority to hear claims",
+      "child_labour": "Child Labour (Prohibition & Regulation) Act 1986, Section 3",
+      "safety_hazard": "Factories Act 1948, Section 7A — Occupational safety duties",
+      "verbal_abuse": "IPC Section 504 — Intentional insult, workplace harassment",
+      "wrongful_dismissal": "Industrial Disputes Act 1947, Section 25F — Retrenchment rules"
+    }
+  }
+}
